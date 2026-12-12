@@ -2,7 +2,7 @@
 class App {
   constructor() {
     const $ = id => document.getElementById(id);
-    this.in = Object.fromEntries(["numPlayers", "pathCardsCount", "gameMode", "maxFatigue", "aiStrategy", "turnOrder", "simCount", "jsonUpload"].map(id => [id, $(id)]));
+    this.in = Object.fromEntries(["numPlayers", "pathCardsCount", "gameMode", "maxFatigue", "aiStrategy", "turnOrder", "tieBreak", "simCount", "jsonUpload"].map(id => [id, $(id)]));
     this.deckConfig = JSON.parse($("default-deck-json").textContent);
     this.selectedUid = null; this.game = null;
     this.ui = new UI({ onSelect: uid => this.select(uid), onTarget: i => this.place(i) });
@@ -12,7 +12,7 @@ class App {
   bind() {
     const $ = id => document.getElementById(id);
     this.in.numPlayers.addEventListener("change", () => { this.syncPathOptions(false); this.newGame(); });
-    ["pathCardsCount", "gameMode", "maxFatigue", "turnOrder"].forEach(id => this.in[id].addEventListener("change", () => this.newGame()));
+    ["pathCardsCount", "gameMode", "maxFatigue", "turnOrder", "tieBreak"].forEach(id => this.in[id].addEventListener("change", () => this.newGame()));
     $("btnNewGame").addEventListener("click", () => this.newGame());
     $("btnAutoPlace").addEventListener("click", () => this.autoPlace());
     $("btnRollAll").addEventListener("click", () => this.roll());
@@ -24,7 +24,7 @@ class App {
     const n = parseInt(this.in.numPlayers.value, 10);
     let path = parseInt(this.in.pathCardsCount.value, 10);
     if (!path || path % n) path = this.defaultPath(n);
-    return { numPlayers: n, pathCardsCount: path, mode: this.in.gameMode.value, maxFatigue: parseInt(this.in.maxFatigue.value, 10) };
+    return { numPlayers: n, pathCardsCount: path, mode: this.in.gameMode.value, maxFatigue: parseInt(this.in.maxFatigue.value, 10), tieBreak: this.in.tieBreak.value };
   }
   orderFactory() { return TURN_ORDERS[this.in.turnOrder.value]; }
   defaultPath(n) { return (this.deckConfig.carte_per_giocatore_default || {})[n] || n * 2; }
@@ -51,7 +51,7 @@ class App {
     const cfg = this.settings(), strategy = this.in.aiStrategy.value;
     const stats = new Simulator(cfg, this.deckConfig, this.orderFactory(), strategy).run(count);
     const order = this.in.turnOrder.selectedOptions[0].text, label = this.in.aiStrategy.selectedOptions[0].text;
-    this.ui.renderStats(stats, { ...cfg, strategy: label, order });
+    this.ui.renderStats(stats, { ...cfg, strategy: label, order, tie: this.in.tieBreak.selectedOptions[0].text });
   }
   loadDeck(file) {
     if (!file) return;

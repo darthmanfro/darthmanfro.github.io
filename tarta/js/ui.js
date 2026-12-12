@@ -25,7 +25,7 @@ class UI {
   render(g, selectedUid) {
     const e = this.el, building = g.turn <= g.pathCardsCount;
     e.turnBadge.textContent = building ? `Turno: ${g.turn} / ${g.pathCardsCount} (Costruzione)` : `Turno: ${g.turn} (Corsa finale solo dadi)`;
-    e.phaseBadge.textContent = { PLACEMENT: `Fase: Piazzamento (${g.active.name})`, DICE: "Fase: Tiro dei Dadi", GAME_OVER: `Partita Conclusa (${g.winnerLabel})` }[g.phase];
+    e.phaseBadge.textContent = g.blocked ? "⛔ Bloccata: carte in mano insufficienti per completare il turno" : { PLACEMENT: `Fase: Piazzamento (${g.active.name})`, DICE: "Fase: Tiro dei Dadi", GAME_OVER: `Partita Conclusa (${g.winnerLabel})` }[g.phase];
     e.deckBadge.textContent = `Mazzo: ${g.deck.length} carte`;
     e.bunnyBadge.classList.toggle("hidden", g.mode !== "coop");
     e.bunnyBadge.textContent = `🐇 Coniglietto: ${g.bunnyPos} / ${g.bunnyMax}`;
@@ -46,7 +46,7 @@ class UI {
         <div class="player-info"><span class="color-dot" style="background:${p.color}"></span>
           <span>#${rank.get(p.index)} ${p.name}</span><span class="player-trait">${p.trait}</span></div>
         <div class="fatigue-box">${p.mustRest ? '<span class="resting-tag">💤 Riposa prox turno</span>' : ""}
-          <span>Peso percorso: ${Game.weight(p)} · Fatica: ${"💦".repeat(p.fatigue) || "Nessuna"} (${p.fatigue}/${g.maxFatigue})</span></div></div>`;
+          <span>Peso percorso: ${Game.weight(p)}${g.tieBreak === "hand" ? ` · Carta in mano: ${TIE_BREAKS.hand.score(p)}` : ""} · Fatica: ${"💦".repeat(p.fatigue) || "Nessuna"} (${p.fatigue}/${g.maxFatigue})</span></div></div>`;
       const track = document.createElement("div");
       track.className = "track"; track.style.setProperty("--track-slots", String(g.goal + 1));
       for (let i = 0; i <= g.goal; i++) {
@@ -83,10 +83,10 @@ class UI {
       : `Vittorie per giocatore:<br/>${s.wins.map((w, i) => `G${i + 1}: <strong>${pct(w)}%</strong>`).join(" | ")}<br/>Arrivi a pari spareggio: ${s.ties} (${pct(s.ties)}%)`;
     this.el.statsContent.innerHTML = `
       <div>Su <strong>${s.iterations} partite</strong> (${info.numPlayers} giocatori, ${info.pathCardsCount} carte percorso, stop a ${info.maxFatigue} fatica)<br/>
-      Strategia IA: <em>${info.strategy}</em><br/>Ordine turni: <em>${info.order}</em></div>
+      Strategia IA: <em>${info.strategy}</em><br/>Ordine turni: <em>${info.order}</em><br/>Spareggio arrivo: <em>${info.tie}</em></div>
       <div class="stats-grid">
         <div class="stat-item">Durata media<strong>${(s.turns / s.iterations).toFixed(1)} turni</strong></div>
         <div class="stat-item">Stop fatica/partita<strong>${(s.rests / s.iterations).toFixed(1)}</strong></div></div>
-      <div style="margin-top:0.5rem;font-size:0.8rem;">${result}${s.unfinished ? `<br/>Non concluse: ${s.unfinished}` : ""}</div>`;
+      <div style="margin-top:0.5rem;font-size:0.8rem;">${result}${s.unfinished ? `<br/>⛔ Bloccate per carte insufficienti: ${s.unfinished} (${pct(s.unfinished)}%)` : ""}</div>`;
   }
 }

@@ -23,15 +23,22 @@ class Game {
     this.players = Array.from({ length: this.numPlayers }, (_, i) => {
       const t = TURTLE_PROFILES[i % TURTLE_PROFILES.length];
       return { ...t, index: i, name: `${t.name} (G${i + 1})`, pos: 0, fatigue: 0, mustRest: false,
-        hand: this.deck.deal(this.handSize), path: [{ isStart: true, nome: t.name, trait: t.trait }] };
+        hand: [], path: [{ isStart: true, nome: t.name, trait: t.trait }] };
     });
     this.turn = 1; this.rests = 0; this.phase = "PLACEMENT"; this.placed = new Set();
     this.bunnyPos = 0; this.bunnyMax = this.goal + 1 + Math.ceil(this.numPlayers * 1.5);
     this.winners = []; this.outcome = null; this.winnerLabel = null;
     this.active = turnOrder.activeFor(this.players, 1);
+    this._drawHand();
   }
-  static weight(p) { return p.path.reduce((s, c) => s + (c.isStart ? 0 : Deck.difficulty(c)), 0); }
+  static weight(p) { return TIE_BREAKS.path.score(p); }
+  // All'inizio della fase di posa il giocatore attivo pesca fino a N+1 carte (nessuna pesca a percorso completo)
+  _drawHand() { this.deck.refill(this.active.hand, this.handSize); }
   get over() { return this.phase === "GAME_OVER"; }
+  // Turno di posa impossibile da completare: la mano del giocatore attivo ha meno carte delle corsie da riempire
+  get blocked() {
+    return this.phase === "PLACEMENT" && this.active.hand.length < this.players.filter(p => this.canReceive(p)).length;
+  }
   canReceive(p) { return !this.placed.has(p.index) && p.path.length <= this.pathCardsCount; }
 
   placeCard(targetIdx, uid) {
@@ -42,7 +49,7 @@ class Game {
     target.path.push(card); this.placed.add(targetIdx);
     this.log(`${from.name} piazza "${card.nome}" sulla corsia di ${target.name}.`);
     if (this.players.every(p => this.placed.has(p.index) || p.path.length > this.pathCardsCount)) {
-      this.deck.refill(from.hand, this.handSize); this.phase = "DICE";
+      this.phase = "DICE";
     }
     return true;
   }
@@ -71,18 +78,22 @@ class Game {
     return `${p.name}: ${msg}${p.pos >= this.goal ? " 🥬 HA RAGGIUNTO L'INSALATA!" : ""}`;
   }
 
-  // Spareggio: meno fatica, poi percorso più difficile (somma pesi); se ancora pari, pari merito
-  static tieBreak(arrived) {
-    const s = [...arrived].sort((a, b) => a.fatigue - b.fatigue || Game.weight(b) - Game.weight(a));
-    return s.filter(p => p.fatigue === s[0].fatigue && Game.weight(p) === Game.weight(s[0]));
+  // Spareggio: meno fatica, poi punteggio della regola scelta (percorso o carta in mano); se ancora pari, pari merito
+  pickWinners(arrived) {
+    const score = TIE_BREAKS[this.tieBreak || "path"].score;
+    const s = [...arrived].sort((a, b) => a.fatigue - b.fatigue || score(b) - score(a));
+    return s.filter(p => p.fatigue === s[0].fatigue && score(p) === score(s[0]));
   }
 
   _checkVictory() {
     if (this.mode === "competitive") {
       const arrived = this.players.filter(p => p.pos >= this.goal);
       if (!arrived.length) return;
-      this.winners = Game.tieBreak(arrived);
-      if (arrived.length > 1) this.log(`Arrivo simultaneo: spareggio per fatica e peso percorso (${arrived.map(p => `${p.name}: fatica ${p.fatigue}, peso ${Game.weight(p)}`).join(" | ")}).`, "turn");
+      this.winners = this.pickWinners(arrived);
+      if (arrived.length > 1) {
+        const tb = TIE_BREAKS[this.tieBreak || "path"];
+        this.log(`Arrivo simultaneo: spareggio per fatica e ${tb.label} (${arrived.map(p => `${p.name}: fatica ${p.fatigue}, ${tb.score(p)}`).join(" | ")}).`, "turn");
+      }
       this.winnerLabel = this.winners.map(p => p.name).join(" + ") + (this.winners.length > 1 ? " (pari merito)" : "");
       return this._finish("players", `🏆 PARTITA TERMINATA! Vince: ${this.winnerLabel}`, "win");
     }
@@ -101,6 +112,7 @@ class Game {
     this.turn++; this.placed.clear();
     this.active = this.turnOrder.activeFor(this.players, this.turn);
     this.phase = this.turn <= this.pathCardsCount ? "PLACEMENT" : "DICE";
+    if (this.phase === "PLACEMENT") this._drawHand();
     this.log(this.phase === "PLACEMENT" ? `Turno ${this.turn}: piazza ${this.active.name}.` : `Turno ${this.turn}: solo dadi.`, "turn");
   }
 }
