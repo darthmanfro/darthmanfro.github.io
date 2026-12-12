@@ -59,6 +59,13 @@
           <option value="lagDice">5 · Più indietro ogni turno (parità: dado)</option>
         </select>
       </label>
+      <label class="control-group" title="Chi vince se più tartarughe arrivano insieme (prima vince chi ha meno fatica)">
+        Spareggio:
+        <select id="tieBreak">
+          <option value="path" selected>Peso del percorso</option>
+          <option value="hand">Carta in mano più pesante</option>
+        </select>
+      </label>
       <label class="file-btn" title="Carica un file mazzo.json personalizzato">
         📂 Carica JSON
         <input type="file" id="jsonUpload" accept=".json" hidden />
@@ -127,6 +134,7 @@
   <script id="default-deck-json" type="application/json">
 {
   "nome_gioco": "Corsa all'Insalata",
+  "variante_mazzo": "Mazzo 110 carte (distribuzione a campana)",
   "carte_per_giocatore_default": {
     "2": 10,
     "3": 9,
@@ -138,7 +146,7 @@
     {
       "id": 1,
       "nome": "Prato Rasato",
-      "quantita": 6,
+      "quantita": 11,
       "KO": [
         1
       ],
@@ -155,7 +163,7 @@
     {
       "id": 2,
       "nome": "Terra Battuta",
-      "quantita": 6,
+      "quantita": 11,
       "KO": [
         1
       ],
@@ -172,7 +180,7 @@
     {
       "id": 3,
       "nome": "Erba Alta",
-      "quantita": 6,
+      "quantita": 11,
       "KO": [
         1
       ],
@@ -189,7 +197,7 @@
     {
       "id": 4,
       "nome": "Salita Sotto il Sole",
-      "quantita": 6,
+      "quantita": 11,
       "KO": [
         1
       ],
@@ -206,7 +214,7 @@
     {
       "id": 5,
       "nome": "Sassi Levigati",
-      "quantita": 7,
+      "quantita": 13,
       "KO": [
         1,
         2
@@ -223,7 +231,7 @@
     {
       "id": 6,
       "nome": "Sentiero di Foglie",
-      "quantita": 10,
+      "quantita": 18,
       "KO": [
         1,
         2
@@ -240,7 +248,7 @@
     {
       "id": 7,
       "nome": "Sabbia Morbida",
-      "quantita": 7,
+      "quantita": 13,
       "KO": [
         1,
         2
@@ -257,7 +265,7 @@
     {
       "id": 8,
       "nome": "Fango Appiccicoso",
-      "quantita": 5,
+      "quantita": 9,
       "KO": [
         1,
         2,
@@ -274,7 +282,7 @@
     {
       "id": 9,
       "nome": "Radici Intrecciate",
-      "quantita": 5,
+      "quantita": 9,
       "KO": [
         1,
         2,
@@ -291,7 +299,7 @@
     {
       "id": 10,
       "nome": "Muro di Rovi",
-      "quantita": 2,
+      "quantita": 4,
       "KO": [
         1,
         2,
@@ -311,6 +319,7 @@
   <script src="js/turnorder.js"></script>
   <script src="js/deck.js"></script>
   <script src="js/ai.js"></script>
+  <script src="js/tiebreak.js"></script>
   <script src="js/game.js"></script>
   <script src="js/simulator.js"></script>
   <script src="js/ui.js"></script>
