@@ -1,0 +1,92 @@
+// Solo rendering del DOM: non contiene regole di gioco
+class UI {
+  constructor(handlers) {
+    this.h = handlers;
+    const ids = ["turnBadge", "phaseBadge", "deckBadge", "bunnyBadge", "boardContainer", "handSection",
+      "handTitle", "handCards", "diceSection", "diceResults", "gameLog", "statsContent"];
+    this.el = Object.fromEntries(ids.map(id => [id, document.getElementById(id)]));
+  }
+  log(text, type = "") {
+    const d = document.createElement("div"); d.className = `log-entry ${type}`; d.textContent = text;
+    this.el.gameLog.prepend(d);
+  }
+  clearLog() { this.el.gameLog.innerHTML = ""; }
+  clearDice() { this.el.diceResults.innerHTML = ""; }
+  renderDice(lines) {
+    this.el.diceResults.innerHTML = lines.map(l => `<div class="dice-card">${l}</div>`).join("");
+  }
+  blocks(c) {
+    return `<div class="blocks">
+      <div class="block-row block-ko"><span>KO</span><span>${c.KO.join(",")}</span></div>
+      <div class="block-row block-okm"><span>OK-</span><span>${c.OKM.join(",")}</span></div>
+      <div class="block-row block-ok"><span>OK</span><span>${c.OK.join(",")}</span></div></div>
+      <div style="font-size:0.65rem;color:var(--muted);margin-top:2px">⚖️ Peso ${Deck.difficulty(c)}</div>`;
+  }
+  render(g, selectedUid) {
+    const e = this.el, building = g.turn <= g.pathCardsCount;
+    e.turnBadge.textContent = building ? `Turno: ${g.turn} / ${g.pathCardsCount} (Costruzione)` : `Turno: ${g.turn} (Corsa finale solo dadi)`;
+    e.phaseBadge.textContent = { PLACEMENT: `Fase: Piazzamento (${g.active.name})`, DICE: "Fase: Tiro dei Dadi", GAME_OVER: `Partita Conclusa (${g.winnerLabel})` }[g.phase];
+    e.deckBadge.textContent = `Mazzo: ${g.deck.length} carte`;
+    e.bunnyBadge.classList.toggle("hidden", g.mode !== "coop");
+    e.bunnyBadge.textContent = `🐇 Coniglietto: ${g.bunnyPos} / ${g.bunnyMax}`;
+    this.renderBoard(g, selectedUid);
+    e.handSection.classList.toggle("hidden", g.phase !== "PLACEMENT");
+    e.diceSection.classList.toggle("hidden", g.phase === "PLACEMENT");
+    if (g.phase === "PLACEMENT") this.renderHand(g, selectedUid);
+  }
+  renderBoard(g, selectedUid) {
+    const rank = new Map(Standing.rank(g.players).map((p, i) => [p.index, i + 1]));
+    this.el.boardContainer.innerHTML = "";
+    for (const p of g.players) {
+      const targetable = g.phase === "PLACEMENT" && selectedUid !== null && g.canReceive(p);
+      const lane = document.createElement("div");
+      lane.className = `lane ${targetable ? "targetable" : ""}`;
+      if (targetable) lane.addEventListener("click", () => this.h.onTarget(p.index));
+      lane.innerHTML = `<div class="lane-header">
+        <div class="player-info"><span class="color-dot" style="background:${p.color}"></span>
+          <span>#${rank.get(p.index)} ${p.name}</span><span class="player-trait">${p.trait}</span></div>
+        <div class="fatigue-box">${p.mustRest ? '<span class="resting-tag">💤 Riposa prox turno</span>' : ""}
+          <span>Peso percorso: ${Game.weight(p)} · Fatica: ${"💦".repeat(p.fatigue) || "Nessuna"} (${p.fatigue}/${g.maxFatigue})</span></div></div>`;
+      const track = document.createElement("div");
+      track.className = "track"; track.style.setProperty("--track-slots", String(g.goal + 1));
+      for (let i = 0; i <= g.goal; i++) {
+        const slot = document.createElement("div"), tok = p.pos === i ? `<span class="turtle-token">${p.emoji}</span>` : "";
+        const c = p.path[i];
+        if (i === 0) {
+          slot.className = "slot start-card"; slot.style.borderColor = p.color;
+          slot.innerHTML = `${tok}<div class="slot-title" style="color:${p.color}">PARTENZA<br/>${c.nome}</div><div style="font-size:0.65rem;color:var(--muted)">${c.trait}</div>`;
+        } else if (c) {
+          slot.className = `slot ${p.pos + 1 === i ? "current-target" : ""}`;
+          slot.innerHTML = `${tok}<div class="slot-title">${i}. ${c.nome}${i === g.goal ? " 🥬" : ""}</div>${this.blocks(c)}`;
+        } else { slot.className = "slot empty"; slot.textContent = `Casella ${i}`; }
+        track.appendChild(slot);
+      }
+      lane.appendChild(track); this.el.boardContainer.appendChild(lane);
+    }
+  }
+  renderHand(g, selectedUid) {
+    const missing = g.players.filter(p => g.canReceive(p)).map(p => p.name).join(", ");
+    this.el.handTitle.textContent = `Mano di ${g.active.name} — Mancano: ${missing}`;
+    this.el.handCards.innerHTML = "";
+    for (const c of g.active.hand) {
+      const d = document.createElement("div");
+      d.className = `hand-card ${selectedUid === c.uid ? "selected" : ""}`;
+      d.innerHTML = `<div class="hand-card-title">${c.nome}</div>${this.blocks(c)}`;
+      d.addEventListener("click", () => this.h.onSelect(c.uid));
+      this.el.handCards.appendChild(d);
+    }
+  }
+  renderStats(s, info) {
+    const pct = v => ((v / s.iterations) * 100).toFixed(1);
+    const result = info.mode === "coop"
+      ? `Vittorie del gruppo contro il coniglietto: <strong>${pct(s.groupWins)}%</strong>`
+      : `Vittorie per giocatore:<br/>${s.wins.map((w, i) => `G${i + 1}: <strong>${pct(w)}%</strong>`).join(" | ")}<br/>Arrivi a pari spareggio: ${s.ties} (${pct(s.ties)}%)`;
+    this.el.statsContent.innerHTML = `
+      <div>Su <strong>${s.iterations} partite</strong> (${info.numPlayers} giocatori, ${info.pathCardsCount} carte percorso, stop a ${info.maxFatigue} fatica)<br/>
+      Strategia IA: <em>${info.strategy}</em><br/>Ordine turni: <em>${info.order}</em></div>
+      <div class="stats-grid">
+        <div class="stat-item">Durata media<strong>${(s.turns / s.iterations).toFixed(1)} turni</strong></div>
+        <div class="stat-item">Stop fatica/partita<strong>${(s.rests / s.iterations).toFixed(1)}</strong></div></div>
+      <div style="margin-top:0.5rem;font-size:0.8rem;">${result}${s.unfinished ? `<br/>Non concluse: ${s.unfinished}` : ""}</div>`;
+  }
+}
