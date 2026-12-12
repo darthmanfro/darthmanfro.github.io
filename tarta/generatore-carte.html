@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Generatore carte — Corsa all'Insalata</title>
+<style>
+  :root { --ok: #2e9e44; --okm: #f5b700; --ko: #e53935; --ink: #111; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, Arial, sans-serif; background: #d9dde2; color: var(--ink); }
+  .toolbar { position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; padding: 10px 16px; background: #fff; border-bottom: 1px solid #aaa; font-size: 14px; }
+  .toolbar button, .toolbar .file { padding: 6px 12px; border: 1px solid #555; border-radius: 6px; background: #f3f3f3; cursor: pointer; font: inherit; }
+  .toolbar .file input { display: none; }
+  .hint { flex-basis: 100%; font-size: 12px; color: #555; }
+  .page { width: 210mm; height: 297mm; margin: 12px auto; padding: 14mm 0 0; background: #fff; box-shadow: 0 2px 8px rgba(0,0,0,.3);
+    display: grid; grid-template-columns: repeat(3, 63mm); grid-auto-rows: 88mm; gap: 2mm; justify-content: center; align-content: start; }
+  /* Carta: formato Magic (63 x 88 mm) */
+  .card { width: 63mm; height: 88mm; display: flex; border: 1.2mm solid #000; border-radius: 4mm; overflow: hidden; background: #fff; }
+  .main { flex: 1; display: flex; flex-direction: column; border-right: 1mm solid #000; }
+  .title { height: 12mm; padding: 3mm 3mm 0; font-size: 12pt; font-weight: 700; }
+  .art { flex: 1; }
+  .footer { height: 6mm; border-top: 1mm solid #000; padding: 1.4mm 2mm; font-size: 5.5pt; color: #666; text-transform: uppercase; white-space: nowrap; }
+  .side { width: 11mm; display: flex; flex-direction: column; align-items: center; gap: 1.6mm; padding-top: 3.5mm; }
+  .lvl { width: 9mm; min-height: 6mm; border-radius: 2mm; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 8.5pt; font-weight: 700; line-height: 1; padding: 0 .5mm; }
+  .ok { background: var(--ok); } .okm { background: var(--okm); } .ko { background: var(--ko); }
+  .weight { margin-top: auto; margin-bottom: 2mm; width: 9mm; padding: 1mm 0; border: .5mm solid #000; border-radius: 2mm; text-align: center; font-size: 6pt; line-height: 1.1; }
+  .weight b { display: block; font-size: 11pt; }
+  .card * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  @page { size: A4; margin: 0; }
+  @media print {
+    body { background: #fff; } .toolbar { display: none; }
+    .page { margin: 0; box-shadow: none; page-break-after: always; break-after: page; }
+  }
+</style>
+</head>
+<body>
+<div class="toolbar">
+  <strong>Generatore carte</strong>
+  <label>Copie: <select id="copies"><option value="all">Tutte (come da mazzo)</option><option value="one">Una per tipo</option></select></label>
+  <label><input type="checkbox" id="showTitle"> Stampa il nome nel titolo</label>
+  <label class="file">Carica JSON<input type="file" id="jsonUpload" accept=".json,application/json"></label>
+  <button id="btnPrint">Stampa / Salva come PDF</button>
+  <span id="info"></span>
+  <div class="hint">Per il PDF: nella finestra di stampa scegli "Salva come PDF", formato A4, margini "Nessuno", scala 100% e attiva "Grafica di sfondo". Le carte sono 63 × 88 mm, 9 per foglio.</div>
+</div>
+<div id="pages"></div>
+
+<script src="js/deck.js"></script>
+<script src="js/mazzo-default.js"></script>
+<script>
+// Compatta le facce del dado: [1,2,4,5,6] -> "1-2, 4-6"
+function faces(list) {
+  const a = [...list].sort((x, y) => x - y), out = [];
+  for (let i = 0; i < a.length;) {
+    let j = i; while (a[j + 1] === a[j] + 1) j++;
+    out.push(j > i ? `${a[i]}-${a[j]}` : `${a[i]}`); i = j + 1;
+  }
+  return out.join(", ") || "—";
+}
+const esc = s => String(s).replace(/[&<>"]/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[ch]));
+
+class CardSheet {
+  constructor(root) { this.root = root; }
+  // Stesso peso del simulatore: 2 per ogni faccia KO, 1 per ogni faccia OK-
+  weight(c) { return Deck.difficulty({ KO: c.KO, OKM: c["OK-"] }); }
+  cardHtml(c, showTitle) {
+    return `<div class="card">
+      <div class="main"><div class="title">${showTitle ? esc(c.nome) : ""}</div><div class="art"></div>
+        <div class="footer">Illustratore ed altri dati</div></div>
+      <div class="side">
+        <div class="lvl ok">${faces(c.OK)}</div><div class="lvl okm">${faces(c["OK-"])}</div><div class="lvl ko">${faces(c.KO)}</div>
+        <div class="weight">PESO<b>${this.weight(c)}</b></div></div></div>`;
+  }
+  render(deck, { allCopies, showTitle }) {
+    const cards = deck.carte.flatMap(c => Array(allCopies ? (c.quantita || 1) : 1).fill(c));
+    const pages = [];
+    for (let i = 0; i < cards.length; i += 9) pages.push(cards.slice(i, i + 9));
+    this.root.innerHTML = pages.map(p => `<section class="page">${p.map(c => this.cardHtml(c, showTitle)).join("")}</section>`).join("");
+    return { cards: cards.length, pages: pages.length };
+  }
+}
+
+const $ = id => document.getElementById(id);
+let deck = MAZZO_DEFAULT;
+const sheet = new CardSheet($("pages"));
+function refresh() {
+  const r = sheet.render(deck, { allCopies: $("copies").value === "all", showTitle: $("showTitle").checked });
+  $("info").textContent = `${r.cards} carte, ${r.pages} fogli`;
+}
+$("copies").addEventListener("change", refresh);
+$("showTitle").addEventListener("change", refresh);
+$("btnPrint").addEventListener("click", () => window.print());
+$("jsonUpload").addEventListener("change", e => {
+  const f = e.target.files[0]; if (!f) return;
+  const r = new FileReader();
+  r.onload = ev => {
+    try { const d = JSON.parse(ev.target.result); if (!Array.isArray(d.carte)) throw new Error("Campo 'carte' mancante"); deck = d; refresh(); }
+    catch (err) { alert("Errore nel file JSON: " + err.message); }
+  };
+  r.readAsText(f);
+});
+refresh();
+</script>
+</body>
+</html>
