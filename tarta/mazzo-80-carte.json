@@ -1,0 +1,183 @@
+{
+  "nome_gioco": "Corsa all'Insalata",
+  "variante_mazzo": "Mazzo 80 carte (distribuzione a campana)",
+  "carte_per_giocatore_default": {
+    "2": 10,
+    "3": 9,
+    "4": 8,
+    "5": 10
+  },
+  "soglia_fatica_stop": 2,
+  "carte": [
+    {
+      "id": 1,
+      "nome": "Prato Rasato",
+      "quantita": 8,
+      "KO": [
+        1
+      ],
+      "OK-": [
+        2
+      ],
+      "OK": [
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "id": 2,
+      "nome": "Terra Battuta",
+      "quantita": 8,
+      "KO": [
+        1
+      ],
+      "OK-": [
+        2,
+        3
+      ],
+      "OK": [
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "id": 3,
+      "nome": "Erba Alta",
+      "quantita": 8,
+      "KO": [
+        1
+      ],
+      "OK-": [
+        2,
+        3,
+        4
+      ],
+      "OK": [
+        5,
+        6
+      ]
+    },
+    {
+      "id": 4,
+      "nome": "Salita Sotto il Sole",
+      "quantita": 8,
+      "KO": [
+        1
+      ],
+      "OK-": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "OK": [
+        6
+      ]
+    },
+    {
+      "id": 5,
+      "nome": "Sassi Levigati",
+      "quantita": 10,
+      "KO": [
+        1,
+        2
+      ],
+      "OK-": [
+        3
+      ],
+      "OK": [
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "id": 6,
+      "nome": "Sentiero di Foglie",
+      "quantita": 14,
+      "KO": [
+        1,
+        2
+      ],
+      "OK-": [
+        3,
+        4
+      ],
+      "OK": [
+        5,
+        6
+      ]
+    },
+    {
+      "id": 7,
+      "nome": "Sabbia Morbida",
+      "quantita": 9,
+      "KO": [
+        1,
+        2
+      ],
+      "OK-": [
+        3,
+        4,
+        5
+      ],
+      "OK": [
+        6
+      ]
+    },
+    {
+      "id": 8,
+      "nome": "Fango Appiccicoso",
+      "quantita": 6,
+      "KO": [
+        1,
+        2,
+        3
+      ],
+      "OK-": [
+        4
+      ],
+      "OK": [
+        5,
+        6
+      ]
+    },
+    {
+      "id": 9,
+      "nome": "Radici Intrecciate",
+      "quantita": 6,
+      "KO": [
+        1,
+        2,
+        3
+      ],
+      "OK-": [
+        4,
+        5
+      ],
+      "OK": [
+        6
+      ]
+    },
+    {
+      "id": 10,
+      "nome": "Muro di Rovi",
+      "quantita": 3,
+      "KO": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "OK-": [
+        5
+      ],
+      "OK": [
+        6
+      ]
+    }
+  ]
+}

@@ -1,1 +1,319 @@
-miao
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Corsa all'Insalata - Simulatore Prototipo</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <h1>🥬 Corsa all'Insalata</h1>
+      <span class="subtitle">Simulatore di prototipo &amp; bilanciamento</span>
+    </div>
+    <div class="controls">
+      <label class="control-group">
+        Giocatori:
+        <select id="numPlayers">
+          <option value="2">2</option>
+          <option value="3">3</option>
+          <option value="4" selected>4</option>
+          <option value="5">5</option>
+        </select>
+      </label>
+      <label class="control-group" title="Numero totale di carte piazzate sul percorso (deve essere multiplo del numero di giocatori)">
+        Carte percorso:
+        <select id="pathCardsCount"></select>
+      </label>
+      <label class="control-group">
+        Modalità:
+        <select id="gameMode">
+          <option value="competitive" selected>Competitiva (1° all'insalata)</option>
+          <option value="coop">Collaborativa (vs Coniglietto)</option>
+        </select>
+      </label>
+      <label class="control-group" title="Segnalini fatica che causano lo stop di 1 turno">
+        Max Fatica:
+        <select id="maxFatigue">
+          <option value="2" selected>2 segnalini</option>
+          <option value="3">3 segnalini</option>
+        </select>
+      </label>
+      <label class="control-group" title="Logica usata dall'IA nel piazzamento automatico e nelle simulazioni">
+        Strategia IA:
+        <select id="aiStrategy">
+          <option value="leader" selected>Colpisci il primo (Leader)</option>
+          <option value="order">Ordine di turno (Default)</option>
+          <option value="random">Casuale agli avversari</option>
+          <option value="coop_best">Collaborativa (Migliori a tutti)</option>
+        </select>
+      </label>
+      <label class="control-group" title="Chi piazza le carte a ogni turno">
+        Ordine turni:
+        <select id="turnOrder">
+          <option value="sequential">1 · In fila (G1, G2, G3…)</option>
+          <option value="block" selected>2 · Classifica ogni N turni</option>
+          <option value="lag">3 · Più indietro ogni turno (parità: G1 prima)</option>
+          <option value="lagReverse">4 · Più indietro ogni turno (parità: ultimo prima)</option>
+          <option value="lagDice">5 · Più indietro ogni turno (parità: dado)</option>
+        </select>
+      </label>
+      <label class="file-btn" title="Carica un file mazzo.json personalizzato">
+        📂 Carica JSON
+        <input type="file" id="jsonUpload" accept=".json" hidden />
+      </label>
+      <button id="btnNewGame" class="btn primary">Nuova Partita</button>
+      <div class="sim-control" title="Numero di partite da simulare">
+        <input type="number" id="simCount" value="100" min="1" max="100000" step="100" aria-label="Numero partite da simulare" />
+        <button id="btnAutoSim" class="btn secondary">⚡ Simula</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="layout">
+    <!-- Pannello sinistro: Plancia e Corsie -->
+    <section class="board-section">
+      <div class="status-bar">
+        <div id="turnBadge" class="badge">Turno: 1 / 8 (Costruzione)</div>
+        <div id="phaseBadge" class="badge phase">Fase: Piazzamento Carte</div>
+        <div id="deckBadge" class="badge">Mazzo: 60 carte</div>
+        <div id="bunnyBadge" class="badge bunny hidden">🐇 Coniglietto: 0 / 8</div>
+      </div>
+
+      <div id="boardContainer" class="board-container">
+        <!-- Corsie dei giocatori generate via JS -->
+      </div>
+
+      <!-- Mano del giocatore di turno -->
+      <div id="handSection" class="hand-section">
+        <div class="hand-header">
+          <h3 id="handTitle">Mano di Giocatore 1</h3>
+          <span id="handHint" class="hint">Seleziona una carta dalla mano, poi clicca sulla corsia in cui vuoi piazzarla.</span>
+          <button id="btnAutoPlace" class="btn small">🤖 Piazzamento Automatico Turno</button>
+        </div>
+        <div id="handCards" class="hand-cards"></div>
+      </div>
+
+      <!-- Area Dadi -->
+      <div id="diceSection" class="dice-section hidden">
+        <div class="hand-header">
+          <h3>Fase Tiro dei Dadi</h3>
+          <button id="btnRollAll" class="btn primary">🎲 Tira Dadi per Tutti i Giocatori</button>
+        </div>
+        <div id="diceResults" class="dice-results"></div>
+      </div>
+    </section>
+
+    <!-- Pannello destro: Log e Statistiche -->
+    <aside class="sidebar">
+      <div class="panel stats-panel">
+        <h3>📊 Statistiche &amp; Simulazione</h3>
+        <div id="statsContent" class="stats-content">
+          Premi <strong>Simula</strong> per testare la durata media, le vittorie per posizione di partenza e l'impatto della fatica.
+        </div>
+      </div>
+
+      <div class="panel log-panel">
+        <div class="log-header">
+          <h3>📜 Registro Partita</h3>
+          <button id="btnClearLog" class="btn tiny">Pulisci</button>
+        </div>
+        <div id="gameLog" class="game-log"></div>
+      </div>
+    </aside>
+  </main>
+
+  <script id="default-deck-json" type="application/json">
+{
+  "nome_gioco": "Corsa all'Insalata",
+  "carte_per_giocatore_default": {
+    "2": 10,
+    "3": 9,
+    "4": 8,
+    "5": 10
+  },
+  "soglia_fatica_stop": 2,
+  "carte": [
+    {
+      "id": 1,
+      "nome": "Prato Rasato",
+      "quantita": 6,
+      "KO": [
+        1
+      ],
+      "OK-": [
+        2
+      ],
+      "OK": [
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "id": 2,
+      "nome": "Terra Battuta",
+      "quantita": 6,
+      "KO": [
+        1
+      ],
+      "OK-": [
+        2,
+        3
+      ],
+      "OK": [
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "id": 3,
+      "nome": "Erba Alta",
+      "quantita": 6,
+      "KO": [
+        1
+      ],
+      "OK-": [
+        2,
+        3,
+        4
+      ],
+      "OK": [
+        5,
+        6
+      ]
+    },
+    {
+      "id": 4,
+      "nome": "Salita Sotto il Sole",
+      "quantita": 6,
+      "KO": [
+        1
+      ],
+      "OK-": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "OK": [
+        6
+      ]
+    },
+    {
+      "id": 5,
+      "nome": "Sassi Levigati",
+      "quantita": 7,
+      "KO": [
+        1,
+        2
+      ],
+      "OK-": [
+        3
+      ],
+      "OK": [
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "id": 6,
+      "nome": "Sentiero di Foglie",
+      "quantita": 10,
+      "KO": [
+        1,
+        2
+      ],
+      "OK-": [
+        3,
+        4
+      ],
+      "OK": [
+        5,
+        6
+      ]
+    },
+    {
+      "id": 7,
+      "nome": "Sabbia Morbida",
+      "quantita": 7,
+      "KO": [
+        1,
+        2
+      ],
+      "OK-": [
+        3,
+        4,
+        5
+      ],
+      "OK": [
+        6
+      ]
+    },
+    {
+      "id": 8,
+      "nome": "Fango Appiccicoso",
+      "quantita": 5,
+      "KO": [
+        1,
+        2,
+        3
+      ],
+      "OK-": [
+        4
+      ],
+      "OK": [
+        5,
+        6
+      ]
+    },
+    {
+      "id": 9,
+      "nome": "Radici Intrecciate",
+      "quantita": 5,
+      "KO": [
+        1,
+        2,
+        3
+      ],
+      "OK-": [
+        4,
+        5
+      ],
+      "OK": [
+        6
+      ]
+    },
+    {
+      "id": 10,
+      "nome": "Muro di Rovi",
+      "quantita": 2,
+      "KO": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "OK-": [
+        5
+      ],
+      "OK": [
+        6
+      ]
+    }
+  ]
+}
+  </script>
+  <script src="js/turnorder.js"></script>
+  <script src="js/deck.js"></script>
+  <script src="js/ai.js"></script>
+  <script src="js/game.js"></script>
+  <script src="js/simulator.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
