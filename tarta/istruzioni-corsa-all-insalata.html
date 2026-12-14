@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Corsa all’Insalata – Istruzioni</title>
+<style>
+:root{
+  --bg:#f4f8f3; --ink:#1b2a20; --muted:#556459; --line:#cfdccf; --panel:#ffffff;
+  --moss:#2e7d32; --ko:#c62828; --okm:#ef6c00; --ok:#2e7d32;
+  --ko-bg:#fbe4e4; --okm-bg:#fdebd6; --ok-bg:#e0f1e1;
+}
+@media (prefers-color-scheme:dark){
+  :root{ --bg:#121a15; --ink:#e6efe8; --muted:#9db0a2; --line:#2c3d32; --panel:#1a2620;
+    --moss:#7bcf80; --ko:#ff8a80; --okm:#ffb74d; --ok:#81c784;
+    --ko-bg:#3a1f1f; --okm-bg:#3a2a16; --ok-bg:#1d3322; }
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:1rem}
+body{margin:0;background:var(--bg);color:var(--ink);font:1.0625rem/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:46rem;margin:0 auto;padding:2.5rem 1.25rem 4rem}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;line-height:1.2;margin:0}
+h1{font-size:2.4rem;letter-spacing:-.01em}
+h2{font-size:1.5rem;margin:2.6rem 0 .6rem;padding-top:1.2rem;border-top:2px solid var(--line)}
+h3{font-size:1.1rem;margin:1.4rem 0 .3rem}
+p{margin:.5rem 0}
+.lead{color:var(--muted);margin-top:.6rem;max-width:36rem}
+/* la corsia: elemento memorabile */
+.lane{display:flex;gap:.35rem;align-items:stretch;margin:1.6rem 0 .4rem;overflow-x:auto;padding-bottom:.4rem}
+.lane div{flex:0 0 auto;min-width:3.4rem;border:2px solid var(--line);border-radius:.5rem;background:var(--panel);
+  display:flex;align-items:center;justify-content:center;font-size:.8rem;color:var(--muted);padding:.7rem .3rem}
+.lane .start{border-color:var(--moss);font-size:1.5rem}
+.lane .goal{border-color:var(--moss);background:var(--ok-bg);font-size:1.5rem}
+.cap{font-size:.9rem;color:var(--muted);margin:0 0 1rem}
+.chips{display:flex;flex-wrap:wrap;gap:.4rem;margin:.6rem 0}
+.chip{border-left:.6rem solid var(--c);background:var(--panel);border-radius:.3rem;padding:.15rem .7rem;font-size:.95rem}
+/* carta di esempio */
+.card{display:inline-block;background:var(--panel);border:2px solid var(--ink);border-radius:.7rem;padding:.7rem .9rem;margin:.6rem 0}
+.card b{font-family:Georgia,serif;font-size:1.05rem;display:block;margin-bottom:.5rem}
+.faces{display:flex;gap:.3rem}
+.faces span{width:2.5rem;padding:.35rem 0;text-align:center;border-radius:.3rem;font-weight:700;border:2px solid}
+.f-ko{background:var(--ko-bg);border-color:var(--ko);color:var(--ko)}
+.f-okm{background:var(--okm-bg);border-color:var(--okm);color:var(--okm)}
+.f-ok{background:var(--ok-bg);border-color:var(--ok);color:var(--ok)}
+.card small{display:block;margin-top:.45rem;color:var(--muted)}
+dl{margin:.6rem 0}
+dt{font-weight:700;margin-top:.5rem}
+dd{margin:0 0 0 1rem}
+dt.k{color:var(--ko)} dt.m{color:var(--okm)} dt.o{color:var(--ok)}
+ol,ul{padding-left:1.3rem;margin:.5rem 0}
+li{margin:.25rem 0}
+.box{background:var(--panel);border:2px solid var(--line);border-radius:.6rem;padding:.8rem 1rem;margin:1rem 0}
+.box p:first-child{margin-top:0}.box p:last-child{margin-bottom:0}
+.tablewrap{overflow-x:auto;margin:1rem 0}
+table{border-collapse:collapse;width:100%;min-width:30rem;background:var(--panel)}
+th,td{border:1px solid var(--line);padding:.5rem .7rem;text-align:left;vertical-align:top}
+th{background:var(--ok-bg);font-weight:700}
+td.n,th.n{text-align:center}
+.mode{border-left:.4rem solid var(--moss);padding-left:1rem;margin:1rem 0}
+a:focus-visible,summary:focus-visible{outline:3px solid var(--moss);outline-offset:2px}
+@media print{
+  :root{--bg:#fff;--panel:#fff}
+  body{font-size:11pt}main{padding:0;max-width:none}
+  h2{break-after:avoid}table,.box,.card{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<main>
+
+<header>
+  <h1>Corsa all’Insalata</h1>
+  <p class="lead">Una corsa di tartarughe in cui il percorso lo costruite voi, una carta alla volta, e il dado decide se la tartaruga ci passa. Da 2 a 5 giocatori, in modalità competitiva o collaborativa.</p>
+  <div class="lane" aria-hidden="true">
+    <div class="start">🐢</div><div>carta 1</div><div>carta 2</div><div>carta 3</div><div>…</div><div>ultima carta</div><div class="goal">🥬</div>
+  </div>
+  <p class="cap">Ogni tartaruga ha la sua corsia: parte dalla carta di partenza e avanza di carta in carta fino all’insalata.</p>
+</header>
+
+<h2>Materiale</h2>
+<ul>
+  <li><strong>Una tartaruga per giocatore</strong>, ognuna con la propria corsia e la propria carta di partenza.</li>
+  <li><strong>Un dado a sei facce (d6) per giocatore</strong>: i dadi si tirano tutti insieme.</li>
+  <li><strong>Il mazzo di 110 carte</strong> del percorso.</li>
+  <li><strong>I segnalini fatica</strong>.</li>
+  <li><strong>Il coniglietto</strong>, solo nella modalità collaborativa.</li>
+</ul>
+<div class="chips" aria-label="Le cinque tartarughe">
+  <span class="chip" style="--c:#2e7d32">Guizzo</span>
+  <span class="chip" style="--c:#1565c0">Corazza</span>
+  <span class="chip" style="--c:#ef6c00">Lenta</span>
+  <span class="chip" style="--c:#8e24aa">Foglia</span>
+  <span class="chip" style="--c:#c62828">Saetta</span>
+</div>
+
+<h2>Le carte del percorso</h2>
+<p>Ogni carta è una casella da superare. Quando una tartaruga ci prova, tira il dado e guarda a quale faccia corrisponde il numero uscito.</p>
+<div class="card">
+  <b>Prato Rasato</b>
+  <div class="faces" aria-label="Facce della carta">
+    <span class="f-ko">1</span><span class="f-okm">2</span><span class="f-ok">3</span><span class="f-ok">4</span><span class="f-ok">5</span><span class="f-ok">6</span>
+  </div>
+  <small>Peso stampato: 3</small>
+</div>
+<dl>
+  <dt class="k">KO</dt><dd>La tartaruga resta ferma.</dd>
+  <dt class="m">OK-</dt><dd>La tartaruga avanza di una carta, ma prende <strong>1 segnalino fatica</strong>.</dd>
+  <dt class="o">OK</dt><dd>La tartaruga avanza di una carta senza conseguenze.</dd>
+</dl>
+<p>In basso sulla carta è stampato il <strong>peso</strong>: più la carta è difficile, più pesa (ogni faccia KO vale 2, ogni faccia OK- vale 1). Il peso serve solo per lo spareggio.</p>
+
+<h2>Preparazione</h2>
+<ol>
+  <li>Ogni giocatore sceglie una tartaruga e mette la sua carta di partenza sulla propria corsia, con la tartaruga sopra.</li>
+  <li>Mescolate il mazzo e mettetelo al centro del tavolo. Nessuno ha carte in mano all’inizio.</li>
+  <li>Decidete quante carte avrà ogni corsia (tabella qui sotto). L’<strong>ultima carta posata</strong> su una corsia è il traguardo: arrivarci significa mangiare l’insalata.</li>
+  <li>Scegliete la modalità: competitiva o collaborativa.</li>
+</ol>
+
+<h3>Giocatori e turni disponibili</h3>
+<p>Ogni turno di posa aggiunge una carta a ogni corsia, quindi il numero di carte per corsia è anche il numero di turni di posa. Si può scegliere solo un multiplo del numero di giocatori, così tutti posano lo stesso numero di volte.</p>
+<div class="tablewrap">
+<table>
+  <thead><tr><th class="n">Giocatori</th><th>Carte per corsia (= turni di posa) disponibili</th><th class="n">Consigliato</th><th class="n">Turni di posa a testa</th></tr></thead>
+  <tbody>
+    <tr><td class="n">2</td><td>2 · 4 · 6 · 8 · 10</td><td class="n"><strong>10</strong></td><td class="n">5</td></tr>
+    <tr><td class="n">3</td><td>3 · 6 · 9 · 12</td><td class="n"><strong>9</strong></td><td class="n">3</td></tr>
+    <tr><td class="n">4</td><td>4 · 8 · 12 · 16</td><td class="n"><strong>8</strong></td><td class="n">2</td></tr>
+    <tr><td class="n">5</td><td>5 · 10 · 15 · 20</td><td class="n"><strong>10</strong></td><td class="n">2</td></tr>
+  </tbody>
+</table>
+</div>
+<p>Finiti i turni di posa la corsia è completa e si continua con turni in cui si tirano solo i dadi, fino alla fine della partita.</p>
+
+<h2>Come si gioca un turno</h2>
+
+<h3>1. Fase di posa (solo durante i turni di posa)</h3>
+<ol>
+  <li><strong>Chi posa?</strong> Posa la tartaruga <strong>più indietro</strong> sul percorso. A parità di posizione posa quella con più fatica. Se sono ancora pari, i giocatori in parità tirano un dado: posa chi fa il numero più alto (se restano pari, ritirano solo loro). Al primo turno sono tutti a pari, quindi si tira.</li>
+  <li><strong>Pesca.</strong> Chi posa pesca fino ad avere in mano <strong>giocatori + 1</strong> carte.</li>
+  <li><strong>Posa.</strong> Chi posa mette <strong>una carta su ogni corsia</strong>, compresa la propria, scegliendo liberamente quale carta va su quale corsia. Ne resta in mano una.</li>
+</ol>
+
+<h3>2. Fase dei dadi</h3>
+<p>Tutti i giocatori tirano il proprio dado nello stesso momento. Ogni tartaruga affronta la carta <strong>successiva</strong> a quella su cui si trova, applicando KO, OK- o OK. Se su quella corsia non c’è ancora una carta davanti, la tartaruga aspetta.</p>
+
+<h3>Fatica: 2 segnalini</h3>
+<p>Ogni OK- dà un segnalino fatica. Quando una tartaruga arriva a <strong>2 segnalini</strong>, al turno successivo <strong>salta il tiro</strong>: riposa e <strong>toglie tutti i segnalini</strong>. Durante il riposo può comunque ricevere carte sulla sua corsia.</p>
+
+<h3>Fine dei turni di posa</h3>
+<p>Quando una corsia è completa non si pesca più: ogni giocatore tiene in mano la carta che gli resta.</p>
+
+<h2>Le due modalità</h2>
+
+<div class="mode">
+  <h3>Competitiva: il primo all’insalata</h3>
+  <p>Vince la prima tartaruga che raggiunge l’ultima carta della propria corsia. Si guarda alla fine di ogni fase dei dadi: se arrivano insieme più tartarughe, si decide con lo spareggio.</p>
+  <div class="box">
+    <p><strong>Spareggio: peso del percorso</strong></p>
+    <ol>
+      <li>Vince chi ha <strong>meno segnalini fatica</strong>.</li>
+      <li>A parità, vince chi ha il <strong>percorso più pesante</strong>: la somma dei pesi stampati sulle carte della sua corsia (la carta di partenza non conta).</li>
+      <li>Se anche i pesi sono uguali, è <strong>pari merito</strong>.</li>
+    </ol>
+  </div>
+</div>
+
+<div class="mode">
+  <h3>Collaborativa: tartarughe contro coniglietto</h3>
+  <p>Si vince o si perde tutti insieme. Le tartarughe devono arrivare <strong>tutte</strong> all’insalata prima del coniglietto. Si posano le carte come nella modalità competitiva, ma qui conviene scegliere le carte che aiutano tutti.</p>
+  <ul>
+    <li>Il coniglietto avanza di <strong>una casella alla fine di ogni turno</strong>, dopo i dadi.</li>
+    <li>Se tutte le tartarughe hanno raggiunto il traguardo entro il turno limite, <strong>vincono i giocatori</strong>. Se il coniglietto arriva per primo, <strong>vince il coniglietto</strong>.</li>
+    <li>Il turno limite è: <em>carte per corsia + 1 + 1,5 × giocatori</em> (arrotondato per eccesso).</li>
+    <li>Non serve nessuno spareggio.</li>
+  </ul>
+  <div class="tablewrap">
+  <table>
+    <thead><tr><th class="n">Giocatori</th><th class="n">Carte per corsia</th><th class="n">Il coniglietto arriva al turno</th></tr></thead>
+    <tbody>
+      <tr><td class="n">2</td><td class="n">10</td><td class="n">14</td></tr>
+      <tr><td class="n">3</td><td class="n">9</td><td class="n">15</td></tr>
+      <tr><td class="n">4</td><td class="n">8</td><td class="n">15</td></tr>
+      <tr><td class="n">5</td><td class="n">10</td><td class="n">19</td></tr>
+    </tbody>
+  </table>
+  </div>
+</div>
+
+</main>
+</body>
+</html>
