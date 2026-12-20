@@ -27,3 +27,5 @@ body { margin: 0; font-family: system-ui, Arial, sans-serif; background: #d9dde2
   body { background: #fff; } .toolbar { display: none; }
   .page { margin: 0; box-shadow: none; page-break-after: always; break-after: page; }
 }
+.hidden { display: none; }
+.deck-total { width: 70px; }

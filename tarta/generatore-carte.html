@@ -10,6 +10,8 @@
 <body>
 <div class="toolbar">
   <strong>Generatore carte</strong>
+  <label>Mazzo: <select id="deckSource"><option value="predefinito">Predefinito</option></select></label>
+  <label id="totalLabel" class="hidden">Carte: <input type="number" id="genTotal" class="deck-total" value="110" min="1" max="1000"></label>
   <label>Copie: <select id="copies"><option value="all">Tutte (come da mazzo)</option><option value="one">Una per tipo</option></select></label>
   <label><input type="checkbox" id="showTitle"> Stampa il nome nel titolo</label>
   <label class="file">Carica JSON<input type="file" id="jsonUpload" accept=".json,application/json"></label>
@@ -21,6 +23,7 @@
 
 <script src="js/deck.js"></script>
 <script src="js/mazzo-default.js"></script>
+<script src="js/generatore-mazzo.js"></script>
 <script>
 // Compatta le facce del dado: [1,2,4,5,6] -> "1-2, 4-6"
 function faces(list) {
@@ -61,12 +64,28 @@ class CardSheet {
 }
 
 const $ = id => document.getElementById(id);
-let deck = MAZZO_DEFAULT;
+let deck = MAZZO_DEFAULT, loadedDeck = null;
 const sheet = new CardSheet($("pages"));
+
+// Mazzo da stampare: predefinito, generato con una regola (gen:<regola>) o caricato da file
+$("deckSource").insertAdjacentHTML("beforeend", Object.entries(REGOLE_GENERATORE)
+  .map(([id, r]) => `<option value="gen:${id}">Generato con KO-: ${r.label}</option>`).join(""));
+function chooseDeck() {
+  const source = $("deckSource").value;
+  $("totalLabel").classList.toggle("hidden", !source.startsWith("gen:"));
+  if (source === "file") deck = loadedDeck;
+  else if (source.startsWith("gen:")) {
+    deck = GeneratoreMazzo.genera(source.slice(4), parseInt($("genTotal").value, 10), MAZZO_DEFAULT);
+    $("genTotal").value = deck.generatore.totale;
+  } else deck = MAZZO_DEFAULT;
+  refresh();
+}
 function refresh() {
   const r = sheet.render(deck, { allCopies: $("copies").value === "all", showTitle: $("showTitle").checked });
-  $("info").textContent = `${r.cards} carte, ${r.pages} fogli`;
+  $("info").textContent = `${deck.carte.length} tipi, ${r.cards} carte, ${r.pages} fogli`;
 }
+$("deckSource").addEventListener("change", chooseDeck);
+$("genTotal").addEventListener("change", chooseDeck);
 $("copies").addEventListener("change", refresh);
 $("showTitle").addEventListener("change", refresh);
 $("btnPrint").addEventListener("click", () => window.print());
@@ -74,7 +93,13 @@ $("jsonUpload").addEventListener("change", e => {
   const f = e.target.files[0]; if (!f) return;
   const r = new FileReader();
   r.onload = ev => {
-    try { const d = JSON.parse(ev.target.result); if (!Array.isArray(d.carte)) throw new Error("Campo 'carte' mancante"); deck = d; refresh(); }
+    try {
+      const d = JSON.parse(ev.target.result); if (!Array.isArray(d.carte)) throw new Error("Campo 'carte' mancante");
+      loadedDeck = d;
+      if (!$("deckSource").querySelector('option[value="file"]')) $("deckSource").insertAdjacentHTML("beforeend", `<option value="file">File: ${esc(f.name)}</option>`);
+      else $("deckSource").querySelector('option[value="file"]').textContent = `File: ${f.name}`;
+      $("deckSource").value = "file"; chooseDeck();
+    }
     catch (err) { alert("Errore nel file JSON: " + err.message); }
   };
   r.readAsText(f);

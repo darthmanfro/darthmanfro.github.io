@@ -3,7 +3,7 @@ class UI {
   constructor(handlers) {
     this.h = handlers;
     const ids = ["turnBadge", "phaseBadge", "deckBadge", "bunnyBadge", "boardContainer", "handSection",
-      "handTitle", "handCards", "diceSection", "diceResults", "gameLog", "statsContent"];
+      "handTitle", "handCards", "diceSection", "diceResults", "gameLog", "statsContent", "deckInfo"];
     this.el = Object.fromEntries(ids.map(id => [id, document.getElementById(id)]));
   }
   log(text, type = "") {
@@ -11,6 +11,13 @@ class UI {
     this.el.gameLog.prepend(d);
   }
   clearLog() { this.el.gameLog.innerHTML = ""; }
+  // Riassunto del mazzo in uso: variante, tipi, carte totali e pesi
+  renderDeckInfo(cfg) {
+    const pesi = cfg.carte.map(c => Deck.peso(c)), carte = cfg.carte.reduce((s, c) => s + (c.quantita || 1), 0);
+    const conKom = cfg.carte.some(c => (c["KO-"] || []).length);
+    this.el.deckInfo.innerHTML = `<strong>${cfg.variante_mazzo || cfg.nome_gioco || "Mazzo personalizzato"}</strong><br/>
+      ${cfg.carte.length} tipi · ${carte} carte · peso da ${Math.min(...pesi)} a ${Math.max(...pesi)}${conKom ? " · con KO-" : ""}`;
+  }
   clearDice() { this.el.diceResults.innerHTML = ""; }
   renderDice(lines) {
     this.el.diceResults.innerHTML = lines.map(l => `<div class="dice-card">${l}</div>`).join("");

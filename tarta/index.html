@@ -114,6 +114,27 @@
 
     <!-- Pannello destro: Log e Statistiche -->
     <aside class="sidebar">
+      <!-- Generatore di mazzi con KO- (js/generatore-mazzo.js) -->
+      <div class="panel deck-panel">
+        <h3>🃏 Mazzo</h3>
+        <div id="deckInfo" class="deck-info"></div>
+        <div class="deck-fields">
+          <label class="control-group" title="Regola per i tipi di carta generati">
+            Regola:
+            <select id="genRule"></select>
+          </label>
+          <label class="control-group" title="Carte totali del mazzo generato (almeno una per tipo)">
+            Carte:
+            <input type="number" id="genTotal" class="deck-total" value="110" min="1" max="1000" />
+          </label>
+        </div>
+        <div class="deck-actions">
+          <button id="btnGenerate" class="btn small" title="Genera un mazzo con KO-, KO, OK-, OK e lo usa nel simulatore">⚙️ Genera e usa</button>
+          <button id="btnDownloadDeck" class="btn small" title="Scarica il mazzo in uso, per esempio per stamparlo dal generatore carte">⬇ Scarica JSON</button>
+          <button id="btnDefaultDeck" class="btn small">↺ Mazzo predefinito</button>
+        </div>
+      </div>
+
       <div class="panel stats-panel">
         <h3>📊 Statistiche &amp; Simulazione</h3>
         <div id="statsContent" class="stats-content">
@@ -134,6 +155,7 @@
   <script src="js/mazzo-default.js"></script>
   <script src="js/turnorder.js"></script>
   <script src="js/deck.js"></script>
+  <script src="js/generatore-mazzo.js"></script>
   <script src="js/ai.js"></script>
   <script src="js/tiebreak.js"></script>
   <script src="js/game.js"></script>

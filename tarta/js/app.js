@@ -2,12 +2,13 @@
 class App {
   constructor() {
     const $ = id => document.getElementById(id);
-    this.in = Object.fromEntries(["numPlayers", "pathCardsCount", "gameMode", "maxFatigue", "aiStrategy", "turnOrder", "tieBreak", "simCount", "jsonUpload"].map(id => [id, $(id)]));
+    this.in = Object.fromEntries(["numPlayers", "pathCardsCount", "gameMode", "maxFatigue", "aiStrategy", "turnOrder", "tieBreak", "simCount", "jsonUpload", "genRule", "genTotal"].map(id => [id, $(id)]));
+    this.in.genRule.innerHTML = Object.entries(REGOLE_GENERATORE).map(([id, r]) => `<option value="${id}">${r.label}</option>`).join("");
     this.deckConfig = structuredClone(MAZZO_DEFAULT); // js/mazzo-default.js
     this.selectedUid = null; this.game = null;
     this.ui = new UI({ onSelect: uid => this.select(uid), onTarget: i => this.place(i) });
     this.bind();
-    this.syncPathOptions(false); this.newGame();
+    this.syncPathOptions(false); this.newGame(); this.ui.renderDeckInfo(this.deckConfig);
   }
   bind() {
     const $ = id => document.getElementById(id);
@@ -19,6 +20,9 @@ class App {
     $("btnClearLog").addEventListener("click", () => this.ui.clearLog());
     $("btnAutoSim").addEventListener("click", () => this.simulate());
     this.in.jsonUpload.addEventListener("change", e => this.loadDeck(e.target.files[0]));
+    $("btnGenerate").addEventListener("click", () => this.generateDeck());
+    $("btnDownloadDeck").addEventListener("click", () => this.downloadDeck());
+    $("btnDefaultDeck").addEventListener("click", () => this.useDeck(structuredClone(MAZZO_DEFAULT), "Mazzo predefinito."));
   }
   settings() {
     const n = parseInt(this.in.numPlayers.value, 10);
@@ -60,11 +64,29 @@ class App {
       try {
         const parsed = JSON.parse(ev.target.result);
         if (!Array.isArray(parsed.carte)) throw new Error("Campo 'carte' mancante");
-        this.deckConfig = parsed; this.syncPathOptions(false); this.newGame();
-        this.ui.log(`Caricato mazzo personalizzato "${parsed.nome_gioco || file.name}".`, "turn");
+        this.useDeck(parsed, `Caricato mazzo personalizzato "${parsed.variante_mazzo || parsed.nome_gioco || file.name}".`);
       } catch (err) { alert("Errore nel file JSON: " + err.message); }
     };
     r.readAsText(file);
+  }
+  // Mette in uso un mazzo e riparte con una nuova partita
+  useDeck(config, message) {
+    this.deckConfig = config; this.syncPathOptions(false); this.newGame();
+    this.ui.log(message, "turn"); this.ui.renderDeckInfo(config);
+  }
+  generateDeck() {
+    const deck = GeneratoreMazzo.genera(this.in.genRule.value, parseInt(this.in.genTotal.value, 10), MAZZO_DEFAULT);
+    this.in.genTotal.value = deck.generatore.totale; // Corretto se era meno di una carta per tipo
+    this.useDeck(deck, `Generato: ${deck.variante_mazzo}.`);
+  }
+  // Scarica il mazzo in uso come file .json (funziona anche aprendo la pagina da file)
+  downloadDeck() {
+    const g = this.deckConfig.generatore;
+    const link = document.createElement("a");
+    link.download = g ? `mazzo-${g.totale}-${g.regola}.json` : "mazzo.json";
+    link.href = URL.createObjectURL(new Blob([JSON.stringify(this.deckConfig, null, 2)], { type: "application/json" }));
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(link.href), 10000);
   }
 }
 document.addEventListener("DOMContentLoaded", () => new App());

@@ -555,3 +555,30 @@ select {
   margin-top: 0.5rem;
   font-size: 0.8rem;
 }
+
+/* Pannello del mazzo e generatore */
+.deck-info {
+  font-size: 0.8rem;
+  color: var(--muted);
+  margin-bottom: 0.6rem;
+}
+
+.deck-info strong {
+  color: var(--text);
+}
+
+.deck-fields,
+.deck-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.deck-total {
+  width: 72px;
+  padding: 0.3rem 0.4rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-size: 0.85rem;
+}
