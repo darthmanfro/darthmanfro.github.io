@@ -1,0 +1,597 @@
+{
+  "nome_gioco": "Corsa all'Insalata",
+  "variante_mazzo": "Mazzo 110 carte generato (6 sempre OK e 1 sempre KO-, 30 tipi, campana sui tipi)",
+  "generatore": {
+    "regola": "entrambe",
+    "totale": 110
+  },
+  "carte_per_giocatore_default": {
+    "2": 10,
+    "3": 9,
+    "4": 8,
+    "5": 10
+  },
+  "soglia_fatica_stop": 2,
+  "carte": [
+    {
+      "id": 1,
+      "nome": "Terra Battuta",
+      "quantita": 2,
+      "peso": 4,
+      "KO-": [
+        1
+      ],
+      "KO": [],
+      "OK-": [
+        2
+      ],
+      "OK": [
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "id": 2,
+      "nome": "Erba Alta 1",
+      "quantita": 2,
+      "peso": 5,
+      "KO-": [
+        1
+      ],
+      "KO": [
+        2
+      ],
+      "OK-": [],
+      "OK": [
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "id": 3,
+      "nome": "Erba Alta 2",
+      "quantita": 2,
+      "peso": 5,
+      "KO-": [
+        1
+      ],
+      "KO": [],
+      "OK-": [
+        2,
+        3
+      ],
+      "OK": [
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "id": 4,
+      "nome": "Sentiero di Foglie 1",
+      "quantita": 2,
+      "peso": 6,
+      "KO-": [
+        1
+      ],
+      "KO": [
+        2
+      ],
+      "OK-": [
+        3
+      ],
+      "OK": [
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "id": 5,
+      "nome": "Sentiero di Foglie 2",
+      "quantita": 3,
+      "peso": 6,
+      "KO-": [
+        1
+      ],
+      "KO": [],
+      "OK-": [
+        2,
+        3,
+        4
+      ],
+      "OK": [
+        5,
+        6
+      ]
+    },
+    {
+      "id": 6,
+      "nome": "Sabbia Morbida 1",
+      "quantita": 3,
+      "peso": 7,
+      "KO-": [
+        1,
+        2
+      ],
+      "KO": [],
+      "OK-": [
+        3
+      ],
+      "OK": [
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "id": 7,
+      "nome": "Sabbia Morbida 2",
+      "quantita": 3,
+      "peso": 7,
+      "KO-": [
+        1
+      ],
+      "KO": [
+        2,
+        3
+      ],
+      "OK-": [],
+      "OK": [
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "id": 8,
+      "nome": "Sabbia Morbida 3",
+      "quantita": 4,
+      "peso": 7,
+      "KO-": [
+        1
+      ],
+      "KO": [
+        2
+      ],
+      "OK-": [
+        3,
+        4
+      ],
+      "OK": [
+        5,
+        6
+      ]
+    },
+    {
+      "id": 9,
+      "nome": "Sabbia Morbida 4",
+      "quantita": 4,
+      "peso": 7,
+      "KO-": [
+        1
+      ],
+      "KO": [],
+      "OK-": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "OK": [
+        6
+      ]
+    },
+    {
+      "id": 10,
+      "nome": "Fango Appiccicoso 1",
+      "quantita": 4,
+      "peso": 8,
+      "KO-": [
+        1,
+        2
+      ],
+      "KO": [
+        3
+      ],
+      "OK-": [],
+      "OK": [
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "id": 11,
+      "nome": "Fango Appiccicoso 2",
+      "quantita": 5,
+      "peso": 8,
+      "KO-": [
+        1,
+        2
+      ],
+      "KO": [],
+      "OK-": [
+        3,
+        4
+      ],
+      "OK": [
+        5,
+        6
+      ]
+    },
+    {
+      "id": 12,
+      "nome": "Fango Appiccicoso 3",
+      "quantita": 5,
+      "peso": 8,
+      "KO-": [
+        1
+      ],
+      "KO": [
+        2,
+        3
+      ],
+      "OK-": [
+        4
+      ],
+      "OK": [
+        5,
+        6
+      ]
+    },
+    {
+      "id": 13,
+      "nome": "Fango Appiccicoso 4",
+      "quantita": 5,
+      "peso": 8,
+      "KO-": [
+        1
+      ],
+      "KO": [
+        2
+      ],
+      "OK-": [
+        3,
+        4,
+        5
+      ],
+      "OK": [
+        6
+      ]
+    },
+    {
+      "id": 14,
+      "nome": "Radici Intrecciate 1",
+      "quantita": 5,
+      "peso": 9,
+      "KO-": [
+        1,
+        2
+      ],
+      "KO": [
+        3
+      ],
+      "OK-": [
+        4
+      ],
+      "OK": [
+        5,
+        6
+      ]
+    },
+    {
+      "id": 15,
+      "nome": "Radici Intrecciate 2",
+      "quantita": 6,
+      "peso": 9,
+      "KO-": [
+        1
+      ],
+      "KO": [
+        2,
+        3,
+        4
+      ],
+      "OK-": [],
+      "OK": [
+        5,
+        6
+      ]
+    },
+    {
+      "id": 16,
+      "nome": "Radici Intrecciate 3",
+      "quantita": 6,
+      "peso": 9,
+      "KO-": [
+        1,
+        2
+      ],
+      "KO": [],
+      "OK-": [
+        3,
+        4,
+        5
+      ],
+      "OK": [
+        6
+      ]
+    },
+    {
+      "id": 17,
+      "nome": "Radici Intrecciate 4",
+      "quantita": 5,
+      "peso": 9,
+      "KO-": [
+        1
+      ],
+      "KO": [
+        2,
+        3
+      ],
+      "OK-": [
+        4,
+        5
+      ],
+      "OK": [
+        6
+      ]
+    },
+    {
+      "id": 18,
+      "nome": "Muro di Rovi 1",
+      "quantita": 5,
+      "peso": 10,
+      "KO-": [
+        1,
+        2,
+        3
+      ],
+      "KO": [],
+      "OK-": [
+        4
+      ],
+      "OK": [
+        5,
+        6
+      ]
+    },
+    {
+      "id": 19,
+      "nome": "Muro di Rovi 2",
+      "quantita": 5,
+      "peso": 10,
+      "KO-": [
+        1,
+        2
+      ],
+      "KO": [
+        3,
+        4
+      ],
+      "OK-": [],
+      "OK": [
+        5,
+        6
+      ]
+    },
+    {
+      "id": 20,
+      "nome": "Muro di Rovi 3",
+      "quantita": 5,
+      "peso": 10,
+      "KO-": [
+        1,
+        2
+      ],
+      "KO": [
+        3
+      ],
+      "OK-": [
+        4,
+        5
+      ],
+      "OK": [
+        6
+      ]
+    },
+    {
+      "id": 21,
+      "nome": "Muro di Rovi 4",
+      "quantita": 4,
+      "peso": 10,
+      "KO-": [
+        1
+      ],
+      "KO": [
+        2,
+        3,
+        4
+      ],
+      "OK-": [
+        5
+      ],
+      "OK": [
+        6
+      ]
+    },
+    {
+      "id": 22,
+      "nome": "Ruscello Gelato 1",
+      "quantita": 4,
+      "peso": 11,
+      "KO-": [
+        1,
+        2,
+        3
+      ],
+      "KO": [
+        4
+      ],
+      "OK-": [],
+      "OK": [
+        5,
+        6
+      ]
+    },
+    {
+      "id": 23,
+      "nome": "Ruscello Gelato 2",
+      "quantita": 4,
+      "peso": 11,
+      "KO-": [
+        1,
+        2,
+        3
+      ],
+      "KO": [],
+      "OK-": [
+        4,
+        5
+      ],
+      "OK": [
+        6
+      ]
+    },
+    {
+      "id": 24,
+      "nome": "Ruscello Gelato 3",
+      "quantita": 3,
+      "peso": 11,
+      "KO-": [
+        1,
+        2
+      ],
+      "KO": [
+        3,
+        4
+      ],
+      "OK-": [
+        5
+      ],
+      "OK": [
+        6
+      ]
+    },
+    {
+      "id": 25,
+      "nome": "Ruscello Gelato 4",
+      "quantita": 3,
+      "peso": 11,
+      "KO-": [
+        1
+      ],
+      "KO": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "OK-": [],
+      "OK": [
+        6
+      ]
+    },
+    {
+      "id": 26,
+      "nome": "Palude Nebbiosa 1",
+      "quantita": 3,
+      "peso": 12,
+      "KO-": [
+        1,
+        2,
+        3
+      ],
+      "KO": [
+        4
+      ],
+      "OK-": [
+        5
+      ],
+      "OK": [
+        6
+      ]
+    },
+    {
+      "id": 27,
+      "nome": "Palude Nebbiosa 2",
+      "quantita": 2,
+      "peso": 12,
+      "KO-": [
+        1,
+        2
+      ],
+      "KO": [
+        3,
+        4,
+        5
+      ],
+      "OK-": [],
+      "OK": [
+        6
+      ]
+    },
+    {
+      "id": 28,
+      "nome": "Roccia Scoscesa 1",
+      "quantita": 2,
+      "peso": 13,
+      "KO-": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "KO": [],
+      "OK-": [
+        5
+      ],
+      "OK": [
+        6
+      ]
+    },
+    {
+      "id": 29,
+      "nome": "Roccia Scoscesa 2",
+      "quantita": 2,
+      "peso": 13,
+      "KO-": [
+        1,
+        2,
+        3
+      ],
+      "KO": [
+        4,
+        5
+      ],
+      "OK-": [],
+      "OK": [
+        6
+      ]
+    },
+    {
+      "id": 30,
+      "nome": "Tana della Volpe",
+      "quantita": 2,
+      "peso": 14,
+      "KO-": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "KO": [
+        5
+      ],
+      "OK-": [],
+      "OK": [
+        6
+      ]
+    }
+  ]
+}
