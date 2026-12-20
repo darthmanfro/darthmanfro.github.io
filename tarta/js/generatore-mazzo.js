@@ -7,7 +7,7 @@
 // Le copie seguono una campana sui tipi di carta ordinati per peso: i tipi a
 // metà classifica hanno più copie, i più facili e i più difficili meno
 // (almeno una copia per tipo).
-// Usa PESO_ESITO di js/deck.js.
+// Usa PESO_ESITO di js/deck.js. Lo usa strumenti/genera-mazzi.js per creare i mazzi pronti.
 // ==========================================================================
 
 const ESITI_DADO = ["KO-", "KO", "OK-", "OK"]; // Dal peggiore al migliore, come le facce 1 → 6

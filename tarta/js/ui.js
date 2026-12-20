@@ -19,6 +19,15 @@ class UI {
       <strong>${cfg.variante_mazzo || cfg.nome_gioco || "Mazzo personalizzato"}</strong><br/>
       ${cfg.carte.length} tipi · ${carte} carte · peso da ${Math.min(...pesi)} a ${Math.max(...pesi)} · stop a ${cfg.soglia_fatica_stop} fatica`;
   }
+  // Nessun mazzo scelto: niente partita, solo l'invito a sceglierne uno
+  renderNoDeck() {
+    const e = this.el;
+    e.turnBadge.textContent = "Nessuna partita"; e.phaseBadge.textContent = "Scegli un mazzo"; e.deckBadge.textContent = "Mazzo: —";
+    e.bunnyBadge.classList.add("hidden");
+    e.boardContainer.innerHTML = `<div class="board-empty">🃏 Scegli un mazzo nel pannello <strong>Mazzo</strong> per iniziare la partita o simulare.</div>`;
+    e.handSection.classList.add("hidden"); e.diceSection.classList.add("hidden");
+    e.deckInfo.textContent = "Nessun mazzo scelto.";
+  }
   clearDice() { this.el.diceResults.innerHTML = ""; }
   renderDice(lines) {
     this.el.diceResults.innerHTML = lines.map(l => `<div class="dice-card">${l}</div>`).join("");

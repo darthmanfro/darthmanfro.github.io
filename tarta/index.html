@@ -66,10 +66,6 @@
           <option value="hand">Carta in mano più pesante</option>
         </select>
       </label>
-      <label class="file-btn" title="Carica un file mazzo.json personalizzato">
-        📂 Carica JSON
-        <input type="file" id="jsonUpload" accept=".json" hidden />
-      </label>
       <button id="btnNewGame" class="btn primary">Nuova Partita</button>
       <div class="sim-control" title="Numero di partite da simulare">
         <input type="number" id="simCount" value="100" min="1" max="100000" step="100" aria-label="Numero partite da simulare" />
@@ -114,24 +110,13 @@
 
     <!-- Pannello destro: Log e Statistiche -->
     <aside class="sidebar">
-      <!-- Generatore di mazzi con KO- (js/generatore-mazzo.js) -->
+      <!-- Mazzo in uso: mazzi pronti di js/mazzi.js o un file .json (js/scelta-mazzo.js) -->
       <div class="panel deck-panel">
         <h3>🃏 Mazzo</h3>
+        <select id="deckSelect" class="deck-select" title="Mazzi pronti (cartella mazzi/) oppure un file .json"></select>
         <div id="deckInfo" class="deck-info"></div>
-        <div class="deck-fields">
-          <label class="control-group" title="Regola per i tipi di carta generati">
-            Regola:
-            <select id="genRule"></select>
-          </label>
-          <label class="control-group" title="Carte totali del mazzo generato (almeno una per tipo)">
-            Carte:
-            <input type="number" id="genTotal" class="deck-total" value="110" min="1" max="1000" />
-          </label>
-        </div>
         <div class="deck-actions">
-          <button id="btnGenerate" class="btn small" title="Genera un mazzo con KO-, KO, OK-, OK e lo usa nel simulatore">⚙️ Genera e usa</button>
-          <button id="btnDownloadDeck" class="btn small" title="Scarica il mazzo in uso, per esempio per stamparlo dal generatore carte">⬇ Scarica JSON</button>
-          <button id="btnDefaultDeck" class="btn small">↺ Mazzo predefinito</button>
+          <button id="btnDownloadDeck" class="btn small" title="Scarica il mazzo in uso con la soglia di fatica scelta">⬇ Scarica JSON</button>
         </div>
       </div>
 
@@ -152,10 +137,10 @@
     </aside>
   </main>
 
-  <script src="js/mazzo-default.js"></script>
+  <script src="js/mazzi.js"></script>
+  <script src="js/scelta-mazzo.js"></script>
   <script src="js/turnorder.js"></script>
   <script src="js/deck.js"></script>
-  <script src="js/generatore-mazzo.js"></script>
   <script src="js/ai.js"></script>
   <script src="js/tiebreak.js"></script>
   <script src="js/game.js"></script>

@@ -76,7 +76,7 @@ select {
   font-size: 0.85rem;
 }
 
-.btn, .file-btn {
+.btn {
   padding: 0.45rem 0.85rem;
   border: none;
   border-radius: 6px;
@@ -127,16 +127,6 @@ select {
   font-size: 0.75rem;
   background: #eee;
   color: #333;
-}
-
-.file-btn {
-  background: #eef2e9;
-  color: var(--text);
-  border: 1px solid var(--border);
-}
-
-.file-btn:hover {
-  background: #e1e8d9;
 }
 
 .layout {
@@ -556,7 +546,7 @@ select {
   font-size: 0.8rem;
 }
 
-/* Pannello del mazzo e generatore */
+/* Pannello del mazzo */
 .deck-info {
   font-size: 0.8rem;
   color: var(--muted);
@@ -567,20 +557,24 @@ select {
   color: var(--text);
 }
 
-.deck-fields,
 .deck-actions {
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem;
-  margin-bottom: 0.5rem;
 }
 
-.deck-total {
-  width: 72px;
-  padding: 0.3rem 0.4rem;
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  font-size: 0.85rem;
+.deck-select {
+  width: 100%;
+  margin-bottom: 0.6rem;
+}
+
+.board-empty {
+  background: var(--surface);
+  border: 2px dashed var(--border);
+  border-radius: 10px;
+  padding: 2rem 1rem;
+  text-align: center;
+  color: var(--muted);
 }
 
 /* Regolamento in uso, deciso dalle carte del mazzo */
