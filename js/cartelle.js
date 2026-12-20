@@ -5,7 +5,7 @@
 // ==========================================================================
 
 const MIN_CARTELLE = 1;
-const MAX_CARTELLE = 100;
+const MAX_CARTELLE = 200;
 
 // --- STATE & UTILS PER LE CARTELLE ---
 let anteprimaCartellaDati = null;
@@ -116,7 +116,7 @@ async function generaNuovoDatasetCartelle() {
         if (!conferma) return;
     }
 
-    // Quantità riportata tra 1 e 100 (valore non numerico: 20) e riscritta nel campo
+    // Quantità riportata tra 1 e 200 (valore non numerico: 20) e riscritta nel campo
     const campoNum = document.getElementById('numCartelle');
     const letto = parseInt(campoNum.value, 10);
     const num = isNaN(letto) ? 20 : Math.min(MAX_CARTELLE, Math.max(MIN_CARTELLE, letto));
