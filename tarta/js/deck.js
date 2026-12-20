@@ -1,14 +1,15 @@
 class Dice { static d6() { return Math.floor(Math.random() * 6) + 1; } }
 
 // Peso di ogni faccia del dado sulla carta: più l'esito è cattivo, più pesa (OK vale 0)
-const PESO_ESITO = { "KO": 2, "OK-": 1 };
+const PESO_ESITO = { "KO-": 3, "KO": 2, "OK-": 1 };
 
 class Deck {
   constructor(config) {
     const cards = []; let uid = 1;
     for (const t of config.carte) {
       for (let i = 0; i < (t.quantita || 1); i++) {
-        cards.push({ uid: uid++, id: t.id, nome: t.nome, peso: Deck.peso(t), KO: [...t.KO], OKM: [...t["OK-"]], OK: [...t.OK] });
+        cards.push({ uid: uid++, id: t.id, nome: t.nome, peso: Deck.peso(t),
+          KOM: [...(t["KO-"] || [])], KO: [...(t.KO || [])], OKM: [...(t["OK-"] || [])], OK: [...(t.OK || [])] });
       }
     }
     this.cards = Deck.shuffle(cards);

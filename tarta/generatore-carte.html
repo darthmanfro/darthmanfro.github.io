@@ -37,12 +37,18 @@ class CardSheet {
   constructor(root) { this.root = root; }
   // Peso scritto nel mazzo (o calcolato dalle facce, come nel simulatore)
   weight(c) { return Deck.peso(c); }
+  // Fasce del dado dalla migliore (in alto) alla peggiore; gli esiti assenti dalla carta non si stampano
+  levels(c) {
+    return [["ok", "OK"], ["okm", "OK-"], ["ko", "KO"], ["kom", "KO-"]]
+      .filter(([, esito]) => (c[esito] || []).length)
+      .map(([cls, esito]) => `<div class="lvl ${cls}">${faces(c[esito])}</div>`).join("");
+  }
   cardHtml(c, showTitle) {
     return `<div class="card">
       <div class="main"><div class="title">${showTitle ? esc(c.nome) : ""}</div><div class="art"></div>
         <div class="footer">Illustratore ed altri dati</div></div>
       <div class="side">
-        <div class="lvl ok">${faces(c.OK)}</div><div class="lvl okm">${faces(c["OK-"])}</div><div class="lvl ko">${faces(c.KO)}</div>
+        ${this.levels(c)}
         <div class="weight">PESO<b>${this.weight(c)}</b></div></div></div>`;
   }
   render(deck, { allCopies, showTitle }) {

@@ -15,11 +15,11 @@ class UI {
   renderDice(lines) {
     this.el.diceResults.innerHTML = lines.map(l => `<div class="dice-card">${l}</div>`).join("");
   }
+  // Fasce del dado della carta, dalla peggiore alla migliore; gli esiti assenti non si mostrano
   blocks(c) {
-    return `<div class="blocks">
-      <div class="block-row block-ko"><span>KO</span><span>${c.KO.join(",")}</span></div>
-      <div class="block-row block-okm"><span>OK-</span><span>${c.OKM.join(",")}</span></div>
-      <div class="block-row block-ok"><span>OK</span><span>${c.OK.join(",")}</span></div></div>
+    const rows = [["KO-", "kom", c.KOM], ["KO", "ko", c.KO], ["OK-", "okm", c.OKM], ["OK", "ok", c.OK]].filter(([, , f]) => f.length);
+    return `<div class="blocks">${rows.map(([esito, cls, f]) =>
+      `<div class="block-row block-${cls}"><span>${esito}</span><span>${f.join(",")}</span></div>`).join("")}</div>
       <div class="peso-carta">⚖️ Peso ${Deck.difficulty(c)}</div>`;
   }
   render(g, selectedUid) {

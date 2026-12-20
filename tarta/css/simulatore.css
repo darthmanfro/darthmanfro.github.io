@@ -9,6 +9,8 @@
   --secondary: #455a64;
   --ko-bg: #ffebee;
   --ko-text: #b71c1c;
+  --kom-bg: #ede7f6;
+  --kom-text: #4a148c;
   --okm-bg: #fff8e1;
   --okm-text: #e65100;
   --ok-bg: #e8f5e9;
@@ -332,6 +334,7 @@ select {
   font-size: 0.68rem;
 }
 
+.block-kom { background: var(--kom-bg); color: var(--kom-text); }
 .block-ko { background: var(--ko-bg); color: var(--ko-text); }
 .block-okm { background: var(--okm-bg); color: var(--okm-text); }
 .block-ok { background: var(--ok-bg); color: var(--ok-text); }

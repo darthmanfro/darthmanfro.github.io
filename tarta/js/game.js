@@ -69,13 +69,20 @@ class Game {
     const card = p.path[p.pos + 1];
     if (!card) return `${p.name}: In attesa della prossima casella sul percorso.`;
     const roll = Dice.d6(); let msg;
-    if (card.KO.includes(roll)) msg = `Dado ${roll} su "${card.nome}" → ❌ KO (resta fermo)`;
+    if (card.KOM.includes(roll)) msg = `Dado ${roll} su "${card.nome}" → ⛔ KO- (resta fermo, +1 fatica)${this._tire(p)}`;
+    else if (card.KO.includes(roll)) msg = `Dado ${roll} su "${card.nome}" → ❌ KO (resta fermo)`;
     else if (card.OKM.includes(roll)) {
-      p.pos++; p.fatigue++;
-      const rest = p.fatigue >= this.maxFatigue; p.mustRest = rest;
-      msg = `Dado ${roll} su "${card.nome}" → ⚠️ OK- (casella ${p.pos}, +1 fatica)${rest ? " [salterà il prossimo turno]" : ""}`;
+      p.pos++;
+      msg = `Dado ${roll} su "${card.nome}" → ⚠️ OK- (casella ${p.pos}, +1 fatica)${this._tire(p)}`;
     } else { p.pos++; msg = `Dado ${roll} su "${card.nome}" → ✅ OK (casella ${p.pos})`; }
     return `${p.name}: ${msg}${p.pos >= this.goal ? " 🥬 HA RAGGIUNTO L'INSALATA!" : ""}`;
+  }
+
+  // +1 fatica (OK- e KO-): alla soglia la tartaruga salterà il prossimo tiro per riposare
+  _tire(p) {
+    p.fatigue++;
+    p.mustRest = p.fatigue >= this.maxFatigue;
+    return p.mustRest ? " [salterà il prossimo turno]" : "";
   }
 
   // Spareggio: meno fatica, poi punteggio della regola scelta (percorso o carta in mano); se ancora pari, pari merito
