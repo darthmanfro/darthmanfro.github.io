@@ -262,7 +262,8 @@ select {
 
 .track {
   display: grid;
-  grid-template-columns: repeat(var(--track-slots, 9), minmax(82px, 1fr));
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(82px, 1fr);
   gap: 0.4rem;
   overflow-x: auto;
   padding-bottom: 0.2rem;
@@ -526,4 +527,28 @@ select {
 
 .sim-control .btn.secondary {
   border-radius: 4px;
+}
+
+/* Colori delle tartarughe (stesso ordine di TURTLE_PROFILES in js/game.js) */
+.tartaruga-0 { --tartaruga: #2e7d32; }
+.tartaruga-1 { --tartaruga: #1565c0; }
+.tartaruga-2 { --tartaruga: #ef6c00; }
+.tartaruga-3 { --tartaruga: #8e24aa; }
+.tartaruga-4 { --tartaruga: #c62828; }
+
+.color-dot { background: var(--tartaruga); }
+.slot.start-card { border-color: var(--tartaruga); }
+.slot.start-card .slot-title { color: var(--tartaruga); }
+
+.slot-nota,
+.peso-carta {
+  font-size: 0.65rem;
+  color: var(--muted);
+}
+
+.peso-carta { margin-top: 2px; }
+
+.stats-esito {
+  margin-top: 0.5rem;
+  font-size: 0.8rem;
 }

@@ -4,66 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Corsa all’Insalata – Istruzioni</title>
-<style>
-:root{
-  --bg:#f4f8f3; --ink:#1b2a20; --muted:#556459; --line:#cfdccf; --panel:#ffffff;
-  --moss:#2e7d32; --ko:#c62828; --okm:#ef6c00; --ok:#2e7d32;
-  --ko-bg:#fbe4e4; --okm-bg:#fdebd6; --ok-bg:#e0f1e1;
-}
-@media (prefers-color-scheme:dark){
-  :root{ --bg:#121a15; --ink:#e6efe8; --muted:#9db0a2; --line:#2c3d32; --panel:#1a2620;
-    --moss:#7bcf80; --ko:#ff8a80; --okm:#ffb74d; --ok:#81c784;
-    --ko-bg:#3a1f1f; --okm-bg:#3a2a16; --ok-bg:#1d3322; }
-}
-*{box-sizing:border-box}
-html{scroll-padding-top:1rem}
-body{margin:0;background:var(--bg);color:var(--ink);font:1.0625rem/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
-main{max-width:46rem;margin:0 auto;padding:2.5rem 1.25rem 4rem}
-h1,h2,h3{font-family:Georgia,"Times New Roman",serif;line-height:1.2;margin:0}
-h1{font-size:2.4rem;letter-spacing:-.01em}
-h2{font-size:1.5rem;margin:2.6rem 0 .6rem;padding-top:1.2rem;border-top:2px solid var(--line)}
-h3{font-size:1.1rem;margin:1.4rem 0 .3rem}
-p{margin:.5rem 0}
-.lead{color:var(--muted);margin-top:.6rem;max-width:36rem}
-/* la corsia: elemento memorabile */
-.lane{display:flex;gap:.35rem;align-items:stretch;margin:1.6rem 0 .4rem;overflow-x:auto;padding-bottom:.4rem}
-.lane div{flex:0 0 auto;min-width:3.4rem;border:2px solid var(--line);border-radius:.5rem;background:var(--panel);
-  display:flex;align-items:center;justify-content:center;font-size:.8rem;color:var(--muted);padding:.7rem .3rem}
-.lane .start{border-color:var(--moss);font-size:1.5rem}
-.lane .goal{border-color:var(--moss);background:var(--ok-bg);font-size:1.5rem}
-.cap{font-size:.9rem;color:var(--muted);margin:0 0 1rem}
-.chips{display:flex;flex-wrap:wrap;gap:.4rem;margin:.6rem 0}
-.chip{border-left:.6rem solid var(--c);background:var(--panel);border-radius:.3rem;padding:.15rem .7rem;font-size:.95rem}
-/* carta di esempio */
-.card{display:inline-block;background:var(--panel);border:2px solid var(--ink);border-radius:.7rem;padding:.7rem .9rem;margin:.6rem 0}
-.card b{font-family:Georgia,serif;font-size:1.05rem;display:block;margin-bottom:.5rem}
-.faces{display:flex;gap:.3rem}
-.faces span{width:2.5rem;padding:.35rem 0;text-align:center;border-radius:.3rem;font-weight:700;border:2px solid}
-.f-ko{background:var(--ko-bg);border-color:var(--ko);color:var(--ko)}
-.f-okm{background:var(--okm-bg);border-color:var(--okm);color:var(--okm)}
-.f-ok{background:var(--ok-bg);border-color:var(--ok);color:var(--ok)}
-.card small{display:block;margin-top:.45rem;color:var(--muted)}
-dl{margin:.6rem 0}
-dt{font-weight:700;margin-top:.5rem}
-dd{margin:0 0 0 1rem}
-dt.k{color:var(--ko)} dt.m{color:var(--okm)} dt.o{color:var(--ok)}
-ol,ul{padding-left:1.3rem;margin:.5rem 0}
-li{margin:.25rem 0}
-.box{background:var(--panel);border:2px solid var(--line);border-radius:.6rem;padding:.8rem 1rem;margin:1rem 0}
-.box p:first-child{margin-top:0}.box p:last-child{margin-bottom:0}
-.tablewrap{overflow-x:auto;margin:1rem 0}
-table{border-collapse:collapse;width:100%;min-width:30rem;background:var(--panel)}
-th,td{border:1px solid var(--line);padding:.5rem .7rem;text-align:left;vertical-align:top}
-th{background:var(--ok-bg);font-weight:700}
-td.n,th.n{text-align:center}
-.mode{border-left:.4rem solid var(--moss);padding-left:1rem;margin:1rem 0}
-a:focus-visible,summary:focus-visible{outline:3px solid var(--moss);outline-offset:2px}
-@media print{
-  :root{--bg:#fff;--panel:#fff}
-  body{font-size:11pt}main{padding:0;max-width:none}
-  h2{break-after:avoid}table,.box,.card{break-inside:avoid}
-}
-</style>
+<link rel="stylesheet" href="css/istruzioni.css">
 </head>
 <body>
 <main>
@@ -86,11 +27,11 @@ a:focus-visible,summary:focus-visible{outline:3px solid var(--moss);outline-offs
   <li><strong>Il coniglietto</strong>, solo nella modalità collaborativa.</li>
 </ul>
 <div class="chips" aria-label="Le cinque tartarughe">
-  <span class="chip" style="--c:#2e7d32">Guizzo</span>
-  <span class="chip" style="--c:#1565c0">Corazza</span>
-  <span class="chip" style="--c:#ef6c00">Lenta</span>
-  <span class="chip" style="--c:#8e24aa">Foglia</span>
-  <span class="chip" style="--c:#c62828">Saetta</span>
+  <span class="chip chip-guizzo">Guizzo</span>
+  <span class="chip chip-corazza">Corazza</span>
+  <span class="chip chip-lenta">Lenta</span>
+  <span class="chip chip-foglia">Foglia</span>
+  <span class="chip chip-saetta">Saetta</span>
 </div>
 
 <h2>Le carte del percorso</h2>

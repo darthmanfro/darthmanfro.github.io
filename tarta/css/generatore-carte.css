@@ -1,0 +1,28 @@
+/* Generatore delle carte da stampare (63 x 88 mm, 9 per foglio A4) */
+
+:root { --ok: #2e9e44; --okm: #f5b700; --ko: #e53935; --ink: #111; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, Arial, sans-serif; background: #d9dde2; color: var(--ink); }
+.toolbar { position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; padding: 10px 16px; background: #fff; border-bottom: 1px solid #aaa; font-size: 14px; }
+.toolbar button, .toolbar .file { padding: 6px 12px; border: 1px solid #555; border-radius: 6px; background: #f3f3f3; cursor: pointer; font: inherit; }
+.toolbar .file input { display: none; }
+.hint { flex-basis: 100%; font-size: 12px; color: #555; }
+.page { width: 210mm; height: 297mm; margin: 12px auto; padding: 14mm 0 0; background: #fff; box-shadow: 0 2px 8px rgba(0,0,0,.3);
+  display: grid; grid-template-columns: repeat(3, 63mm); grid-auto-rows: 88mm; gap: 2mm; justify-content: center; align-content: start; }
+/* Carta: formato Magic (63 x 88 mm) */
+.card { width: 63mm; height: 88mm; display: flex; border: 1.2mm solid #000; border-radius: 4mm; overflow: hidden; background: #fff; }
+.main { flex: 1; display: flex; flex-direction: column; border-right: 1mm solid #000; }
+.title { height: 12mm; padding: 3mm 3mm 0; font-size: 12pt; font-weight: 700; }
+.art { flex: 1; }
+.footer { height: 6mm; border-top: 1mm solid #000; padding: 1.4mm 2mm; font-size: 5.5pt; color: #666; text-transform: uppercase; white-space: nowrap; }
+.side { width: 11mm; display: flex; flex-direction: column; align-items: center; gap: 1.6mm; padding-top: 3.5mm; }
+.lvl { width: 9mm; min-height: 6mm; border-radius: 2mm; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 8.5pt; font-weight: 700; line-height: 1; padding: 0 .5mm; }
+.ok { background: var(--ok); } .okm { background: var(--okm); } .ko { background: var(--ko); }
+.weight { margin-top: auto; margin-bottom: 2mm; width: 9mm; padding: 1mm 0; border: .5mm solid #000; border-radius: 2mm; text-align: center; font-size: 6pt; line-height: 1.1; }
+.weight b { display: block; font-size: 11pt; }
+.card * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+@page { size: A4; margin: 0; }
+@media print {
+  body { background: #fff; } .toolbar { display: none; }
+  .page { margin: 0; box-shadow: none; page-break-after: always; break-after: page; }
+}

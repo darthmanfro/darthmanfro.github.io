@@ -1,9 +1,9 @@
 const TURTLE_PROFILES = [
-  { name: "Guizzo", color: "#2e7d32", trait: "Scatto iniziale", emoji: "🐢" },
-  { name: "Corazza", color: "#1565c0", trait: "Guscio robusto", emoji: "🐢" },
-  { name: "Lenta", color: "#ef6c00", trait: "Passo costante", emoji: "🐢" },
-  { name: "Foglia", color: "#8e24aa", trait: "Fiuto per l'insalata", emoji: "🐢" },
-  { name: "Saetta", color: "#c62828", trait: "Spirito temerario", emoji: "🐢" }
+  { name: "Guizzo", trait: "Scatto iniziale", emoji: "🐢" },
+  { name: "Corazza", trait: "Guscio robusto", emoji: "🐢" },
+  { name: "Lenta", trait: "Passo costante", emoji: "🐢" },
+  { name: "Foglia", trait: "Fiuto per l'insalata", emoji: "🐢" },
+  { name: "Saetta", trait: "Spirito temerario", emoji: "🐢" }
 ];
 
 class Standing {

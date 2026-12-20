@@ -20,7 +20,7 @@ class UI {
       <div class="block-row block-ko"><span>KO</span><span>${c.KO.join(",")}</span></div>
       <div class="block-row block-okm"><span>OK-</span><span>${c.OKM.join(",")}</span></div>
       <div class="block-row block-ok"><span>OK</span><span>${c.OK.join(",")}</span></div></div>
-      <div style="font-size:0.65rem;color:var(--muted);margin-top:2px">⚖️ Peso ${Deck.difficulty(c)}</div>`;
+      <div class="peso-carta">⚖️ Peso ${Deck.difficulty(c)}</div>`;
   }
   render(g, selectedUid) {
     const e = this.el, building = g.turn <= g.pathCardsCount;
@@ -40,21 +40,21 @@ class UI {
     for (const p of g.players) {
       const targetable = g.phase === "PLACEMENT" && selectedUid !== null && g.canReceive(p);
       const lane = document.createElement("div");
-      lane.className = `lane ${targetable ? "targetable" : ""}`;
+      lane.className = `lane tartaruga-${p.index % TURTLE_PROFILES.length} ${targetable ? "targetable" : ""}`;
       if (targetable) lane.addEventListener("click", () => this.h.onTarget(p.index));
       lane.innerHTML = `<div class="lane-header">
-        <div class="player-info"><span class="color-dot" style="background:${p.color}"></span>
+        <div class="player-info"><span class="color-dot"></span>
           <span>#${rank.get(p.index)} ${p.name}</span><span class="player-trait">${p.trait}</span></div>
         <div class="fatigue-box">${p.mustRest ? '<span class="resting-tag">💤 Riposa prox turno</span>' : ""}
           <span>Peso percorso: ${Game.weight(p)}${g.tieBreak === "hand" ? ` · Carta in mano: ${TIE_BREAKS.hand.score(p)}` : ""} · Fatica: ${"💦".repeat(p.fatigue) || "Nessuna"} (${p.fatigue}/${g.maxFatigue})</span></div></div>`;
       const track = document.createElement("div");
-      track.className = "track"; track.style.setProperty("--track-slots", String(g.goal + 1));
+      track.className = "track";
       for (let i = 0; i <= g.goal; i++) {
         const slot = document.createElement("div"), tok = p.pos === i ? `<span class="turtle-token">${p.emoji}</span>` : "";
         const c = p.path[i];
         if (i === 0) {
-          slot.className = "slot start-card"; slot.style.borderColor = p.color;
-          slot.innerHTML = `${tok}<div class="slot-title" style="color:${p.color}">PARTENZA<br/>${c.nome}</div><div style="font-size:0.65rem;color:var(--muted)">${c.trait}</div>`;
+          slot.className = "slot start-card";
+          slot.innerHTML = `${tok}<div class="slot-title">PARTENZA<br/>${c.nome}</div><div class="slot-nota">${c.trait}</div>`;
         } else if (c) {
           slot.className = `slot ${p.pos + 1 === i ? "current-target" : ""}`;
           slot.innerHTML = `${tok}<div class="slot-title">${i}. ${c.nome}${i === g.goal ? " 🥬" : ""}</div>${this.blocks(c)}`;
@@ -87,6 +87,6 @@ class UI {
       <div class="stats-grid">
         <div class="stat-item">Durata media<strong>${(s.turns / s.iterations).toFixed(1)} turni</strong></div>
         <div class="stat-item">Stop fatica/partita<strong>${(s.rests / s.iterations).toFixed(1)}</strong></div></div>
-      <div style="margin-top:0.5rem;font-size:0.8rem;">${result}${s.unfinished ? `<br/>⛔ Bloccate per carte insufficienti: ${s.unfinished} (${pct(s.unfinished)}%)` : ""}</div>`;
+      <div class="stats-esito">${result}${s.unfinished ? `<br/>⛔ Bloccate per carte insufficienti: ${s.unfinished} (${pct(s.unfinished)}%)` : ""}</div>`;
   }
 }
