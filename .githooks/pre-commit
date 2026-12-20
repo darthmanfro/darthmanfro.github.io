@@ -2,9 +2,11 @@
 # Aggiorna js/versione.js con data e ora del commit ("compilazione")
 # e lo aggiunge al commit. Attivazione (una volta per clone):
 #   git config core.hooksPath .githooks
-# I commit che toccano solo mordheim/ (app separata) non cambiano
-# la versione della Tombola.
-if ! git diff --cached --name-only | grep -qv '^mordheim/'; then
+# Solo i commit che toccano file della Tombola (index.html, istruzioni.html,
+# css/, js/, fonts/ nella radice) cambiano la sua versione: le altre app
+# (mordheim/, tarta/, newsgenerator.html, ...) e strumenti/ non la toccano.
+if ! git diff --cached --name-only | grep -v '^js/versione\.js$' \
+     | grep -qE '^(index\.html|istruzioni\.html|css/|js/|fonts/)'; then
     exit 0
 fi
 BASE="1.4.0"
