@@ -3,6 +3,7 @@
 // Ogni carta divide le facce del dado 1-6 in fasce consecutive, dalla peggiore
 // alla migliore: KO-, KO, OK-, OK. Una carta usa 3 o 4 esiti, ognuno su almeno
 // una faccia. Le regole opzionali tolgono le carte che non le rispettano.
+// Il regolamento classico usa solo KO, OK-, OK (tutti e tre su ogni carta).
 // Le copie seguono una campana sui tipi di carta ordinati per peso: i tipi a
 // metà classifica hanno più copie, i più facili e i più difficili meno
 // (almeno una copia per tipo).
@@ -12,10 +13,18 @@
 const ESITI_DADO = ["KO-", "KO", "OK-", "OK"]; // Dal peggiore al migliore, come le facce 1 → 6
 
 const REGOLE_GENERATORE = {
-  nessuna:  { label: "Nessuna regola", seiOk: false, unoKom: false },
-  seiOk:    { label: "6 sempre OK", seiOk: true, unoKom: false },
-  unoKom:   { label: "1 sempre KO-", seiOk: false, unoKom: true },
-  entrambe: { label: "6 sempre OK e 1 sempre KO-", seiOk: true, unoKom: true }
+  classico: { label: "classico (KO, OK-, OK)", classico: true },
+  nessuna:  { label: "con KO-, nessuna regola", seiOk: false, unoKom: false },
+  seiOk:    { label: "con KO-, 6 sempre OK", seiOk: true, unoKom: false },
+  unoKom:   { label: "con KO-, 1 sempre KO-", seiOk: false, unoKom: true },
+  entrambe: { label: "con KO-, 6 sempre OK e 1 sempre KO-", seiOk: true, unoKom: true }
+};
+
+// Impostazioni del mazzo non legate alle carte: carte per corsia consigliate e soglia di fatica
+const IMPOSTAZIONI_MAZZO = {
+  nome_gioco: "Corsa all'Insalata",
+  carte_per_giocatore_default: { "2": 10, "3": 9, "4": 8, "5": 10 },
+  soglia_fatica_stop: 2
 };
 
 // Un terreno per ogni peso possibile (da 3 a 15), dal più facile al più difficile
@@ -38,15 +47,17 @@ class GeneratoreMazzo {
     return out;
   }
 
-  // Gruppi di esiti usati da una carta: tutti e 4, oppure 3 (togliendone uno), sempre in ordine
-  static gruppiEsiti() {
+  // Gruppi di esiti usati da una carta, sempre in ordine: con KO- tutti e 4 oppure 3 (togliendone uno);
+  // nel classico solo KO, OK-, OK
+  static gruppiEsiti(regola) {
+    if (regola.classico) return [["KO", "OK-", "OK"]];
     return [ESITI_DADO, ...ESITI_DADO.map(tolto => ESITI_DADO.filter(e => e !== tolto))];
   }
 
   // Tipi di carta ammessi dalla regola, ognuno con le sue facce per esito
   static tipi(regola) {
     const tipi = [];
-    for (const esiti of GeneratoreMazzo.gruppiEsiti()) {
+    for (const esiti of GeneratoreMazzo.gruppiEsiti(regola)) {
       if (regola.seiOk && esiti[esiti.length - 1] !== "OK") continue;
       if (regola.unoKom && esiti[0] !== "KO-") continue;
       for (const div of GeneratoreMazzo.divisioni(6, esiti.length)) {
@@ -88,15 +99,15 @@ class GeneratoreMazzo {
     });
   }
 
-  // Mazzo completo nel formato dei file JSON. 'base' fornisce le impostazioni non legate alle carte.
-  static genera(idRegola, totaleRichiesto, base = {}) {
+  // Mazzo completo nel formato dei file JSON
+  static genera(idRegola, totaleRichiesto, base = IMPOSTAZIONI_MAZZO) {
     const regola = REGOLE_GENERATORE[idRegola] || REGOLE_GENERATORE.nessuna;
     const tipi = GeneratoreMazzo.tipi(regola);
     const totale = Math.max(tipi.length, Math.round(totaleRichiesto) || TOTALE_CARTE_PREDEFINITO);
     const copie = GeneratoreMazzo.copie(tipi.length, totale), nomi = GeneratoreMazzo.nomi(tipi);
     return {
-      nome_gioco: base.nome_gioco || "Corsa all'Insalata",
-      variante_mazzo: `Mazzo ${totale} carte generato (${regola.label}, ${tipi.length} tipi, campana sui tipi)`,
+      nome_gioco: base.nome_gioco,
+      variante_mazzo: `${totale} carte, ${regola.label}, ${tipi.length} tipi`,
       generatore: { regola: idRegola, totale },
       carte_per_giocatore_default: base.carte_per_giocatore_default,
       soglia_fatica_stop: base.soglia_fatica_stop,

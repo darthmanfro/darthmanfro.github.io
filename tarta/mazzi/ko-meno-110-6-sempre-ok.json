@@ -1,6 +1,6 @@
 {
   "nome_gioco": "Corsa all'Insalata",
-  "variante_mazzo": "Mazzo 110 carte generato (6 sempre OK, 40 tipi, campana sui tipi)",
+  "variante_mazzo": "110 carte, con KO-, 6 sempre OK, 40 tipi",
   "generatore": {
     "regola": "seiOk",
     "totale": 110

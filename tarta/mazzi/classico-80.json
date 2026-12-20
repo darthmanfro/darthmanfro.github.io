@@ -1,6 +1,10 @@
 {
   "nome_gioco": "Corsa all'Insalata",
-  "variante_mazzo": "Mazzo 80 carte (distribuzione a campana)",
+  "variante_mazzo": "80 carte, classico (KO, OK-, OK), 10 tipi",
+  "generatore": {
+    "regola": "classico",
+    "totale": 80
+  },
   "carte_per_giocatore_default": {
     "2": 10,
     "3": 9,
@@ -12,8 +16,9 @@
     {
       "id": 1,
       "nome": "Prato Rasato",
-      "quantita": 8,
+      "quantita": 3,
       "peso": 3,
+      "KO-": [],
       "KO": [
         1
       ],
@@ -30,8 +35,9 @@
     {
       "id": 2,
       "nome": "Terra Battuta",
-      "quantita": 8,
+      "quantita": 5,
       "peso": 4,
+      "KO-": [],
       "KO": [
         1
       ],
@@ -47,27 +53,67 @@
     },
     {
       "id": 3,
-      "nome": "Erba Alta",
+      "nome": "Erba Alta 1",
       "quantita": 8,
       "peso": 5,
+      "KO-": [],
       "KO": [
-        1
+        1,
+        2
       ],
       "OK-": [
-        2,
-        3,
-        4
+        3
       ],
       "OK": [
+        4,
         5,
         6
       ]
     },
     {
       "id": 4,
-      "nome": "Salita Sotto il Sole",
-      "quantita": 8,
+      "nome": "Erba Alta 2",
+      "quantita": 11,
+      "peso": 5,
+      "KO-": [],
+      "KO": [
+        1
+      ],
+      "OK-": [
+        2,
+        3,
+        4
+      ],
+      "OK": [
+        5,
+        6
+      ]
+    },
+    {
+      "id": 5,
+      "nome": "Sentiero di Foglie 1",
+      "quantita": 13,
       "peso": 6,
+      "KO-": [],
+      "KO": [
+        1,
+        2
+      ],
+      "OK-": [
+        3,
+        4
+      ],
+      "OK": [
+        5,
+        6
+      ]
+    },
+    {
+      "id": 6,
+      "nome": "Sentiero di Foglie 2",
+      "quantita": 13,
+      "peso": 6,
+      "KO-": [],
       "KO": [
         1
       ],
@@ -82,64 +128,11 @@
       ]
     },
     {
-      "id": 5,
-      "nome": "Sassi Levigati",
-      "quantita": 10,
-      "peso": 5,
-      "KO": [
-        1,
-        2
-      ],
-      "OK-": [
-        3
-      ],
-      "OK": [
-        4,
-        5,
-        6
-      ]
-    },
-    {
-      "id": 6,
-      "nome": "Sentiero di Foglie",
-      "quantita": 14,
-      "peso": 6,
-      "KO": [
-        1,
-        2
-      ],
-      "OK-": [
-        3,
-        4
-      ],
-      "OK": [
-        5,
-        6
-      ]
-    },
-    {
       "id": 7,
-      "nome": "Sabbia Morbida",
-      "quantita": 9,
+      "nome": "Sabbia Morbida 1",
+      "quantita": 11,
       "peso": 7,
-      "KO": [
-        1,
-        2
-      ],
-      "OK-": [
-        3,
-        4,
-        5
-      ],
-      "OK": [
-        6
-      ]
-    },
-    {
-      "id": 8,
-      "nome": "Fango Appiccicoso",
-      "quantita": 6,
-      "peso": 7,
+      "KO-": [],
       "KO": [
         1,
         2,
@@ -154,10 +147,30 @@
       ]
     },
     {
+      "id": 8,
+      "nome": "Sabbia Morbida 2",
+      "quantita": 8,
+      "peso": 7,
+      "KO-": [],
+      "KO": [
+        1,
+        2
+      ],
+      "OK-": [
+        3,
+        4,
+        5
+      ],
+      "OK": [
+        6
+      ]
+    },
+    {
       "id": 9,
-      "nome": "Radici Intrecciate",
-      "quantita": 6,
+      "nome": "Fango Appiccicoso",
+      "quantita": 5,
       "peso": 8,
+      "KO-": [],
       "KO": [
         1,
         2,
@@ -173,9 +186,10 @@
     },
     {
       "id": 10,
-      "nome": "Muro di Rovi",
+      "nome": "Radici Intrecciate",
       "quantita": 3,
       "peso": 9,
+      "KO-": [],
       "KO": [
         1,
         2,
