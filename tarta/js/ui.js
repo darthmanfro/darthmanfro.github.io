@@ -11,12 +11,13 @@ class UI {
     this.el.gameLog.prepend(d);
   }
   clearLog() { this.el.gameLog.innerHTML = ""; }
-  // Riassunto del mazzo in uso: variante, tipi, carte totali e pesi
+  // Riassunto del mazzo in uso: regolamento (deciso dalle carte), variante, tipi, carte, pesi e soglia di fatica
   renderDeckInfo(cfg) {
     const pesi = cfg.carte.map(c => Deck.peso(c)), carte = cfg.carte.reduce((s, c) => s + (c.quantita || 1), 0);
     const conKom = cfg.carte.some(c => (c["KO-"] || []).length);
-    this.el.deckInfo.innerHTML = `<strong>${cfg.variante_mazzo || cfg.nome_gioco || "Mazzo personalizzato"}</strong><br/>
-      ${cfg.carte.length} tipi · ${carte} carte · peso da ${Math.min(...pesi)} a ${Math.max(...pesi)}${conKom ? " · con KO-" : ""}`;
+    this.el.deckInfo.innerHTML = `<span class="deck-rules ${conKom ? "kom" : ""}">${conKom ? "Regolamento con KO- (KO-, KO, OK-, OK)" : "Regolamento classico (KO, OK-, OK)"}</span>
+      <strong>${cfg.variante_mazzo || cfg.nome_gioco || "Mazzo personalizzato"}</strong><br/>
+      ${cfg.carte.length} tipi · ${carte} carte · peso da ${Math.min(...pesi)} a ${Math.max(...pesi)} · stop a ${cfg.soglia_fatica_stop} fatica`;
   }
   clearDice() { this.el.diceResults.innerHTML = ""; }
   renderDice(lines) {

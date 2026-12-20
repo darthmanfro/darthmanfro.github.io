@@ -582,3 +582,19 @@ select {
   border-radius: 6px;
   font-size: 0.85rem;
 }
+
+/* Regolamento in uso, deciso dalle carte del mazzo */
+.deck-rules {
+  display: inline-block;
+  margin-bottom: 0.35rem;
+  padding: 0.1rem 0.5rem;
+  border-radius: 4px;
+  font-weight: 700;
+  background: var(--ok-bg);
+  color: var(--ok-text);
+}
+
+.deck-rules.kom {
+  background: var(--kom-bg);
+  color: var(--kom-text);
+}
