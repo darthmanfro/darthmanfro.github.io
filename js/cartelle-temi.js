@@ -15,7 +15,8 @@ const FONT_CARTELLE = {
     chewy:      { nome: "Chewy (allegro)", famiglia: "\"Tombola Chewy\"", file: "Chewy-Regular.ttf" },
     grandHotel: { nome: "Grand Hotel (corsivo)", famiglia: "\"Tombola Grand Hotel\"", file: "GrandHotel-Regular.ttf", tabellone: false },
     cherry:     { nome: "Cherry Swash (elegante)", famiglia: "\"Tombola Cherry Swash\"", file: "CherrySwash-Bold.ttf" },
-    creepster:  { nome: "Creepster (Halloween)", famiglia: "\"Tombola Creepster\"", file: "Creepster-Regular.ttf", tabellone: false }
+    creepster:  { nome: "Creepster (Halloween)", famiglia: "\"Tombola Creepster\"", file: "Creepster-Regular.ttf", tabellone: false },
+    times:      { nome: "Times (con le grazie)", famiglia: "\"Times New Roman\", Times, serif", peso: "bold", file: null, pdf: { nome: "times", stile: "bold" } }
 };
 
 const TEMA_PREDEFINITO = "classico";
@@ -80,6 +81,12 @@ const TEMI = {
         colorePrimario: "#7f4f24", coloreSecondario: "#fffaf0", coloreNumeri: "#9c3d10",
         coloreTitolo: "#fff3bf", coloreNumeroCartella: "#7f4f24",
         fontNumeri: "titan", fontTitolo: "cherry"
+    },
+    cinema: {
+        nome: "Cinema", sfondo: sfondoCinema,
+        colorePrimario: "#1f3a9e", coloreSecondario: "#fffdf2", coloreNumeri: "#1f3a9e",
+        coloreTitolo: "#ffd60a", coloreNumeroCartella: "#d90429",
+        fontNumeri: "times", fontTitolo: "times"
     }
 };
 

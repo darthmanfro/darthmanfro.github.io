@@ -532,3 +532,79 @@ function sfondoAutunno(ctx, w, h, rnd) {
         foglia(ctx, tra(rnd, 0, w), tra(rnd, 0, h), tra(rnd, 3, 7.5), scegli(rnd, colori), tra(rnd, 0.6, 0.95), rnd() * Math.PI * 2);
     }
 }
+
+// Facciata di cinema rossa a vetrate: campate laterali, campata centrale più
+// larga con il tetto ad arco, ingresso con pensilina e finestrella gialla
+function facciataCinema(ctx, cx, alto, larghezza, altezza, rosso, fondo, giallo) {
+    const pesi = [1, 1, 2.2, 1, 1];
+    const totale = pesi.reduce((a, b) => a + b, 0);
+    const fuga = larghezza * 0.035;
+    const unita = (larghezza - fuga * (pesi.length - 1)) / totale;
+    const arco = altezza * 0.1;
+    const baseY = alto + altezza;
+
+    ctx.save();
+    ctx.fillStyle = rosso;
+    let x = cx - larghezza / 2;
+    pesi.forEach((p, i) => {
+        const lw = p * unita;
+        const centrale = i === 2;
+        const cima = alto + (centrale ? 0 : arco);
+        const rigaH = (baseY - cima - fuga * 2) / 3;
+        for (let r = 0; r < 3; r++) {
+            const y = cima + r * (rigaH + fuga);
+            ctx.beginPath();
+            if (centrale && r === 0) {
+                ctx.moveTo(x, y + arco);
+                ctx.quadraticCurveTo(x + lw / 2, y - arco, x + lw, y + arco);
+                ctx.lineTo(x + lw, y + rigaH);
+                ctx.lineTo(x, y + rigaH);
+                ctx.closePath();
+            } else {
+                ctx.rect(x, y, lw, rigaH);
+            }
+            ctx.fill();
+        }
+        x += lw + fuga;
+    });
+
+    // Ingresso del colore dello sfondo, con finestrella gialla a quattro vetri
+    const larghezzaCentro = 2.2 * unita;
+    const rigaCentro = (altezza - fuga * 2) / 3;
+    const portaL = larghezzaCentro * 0.42, portaH = rigaCentro * 0.9;
+    ctx.fillStyle = fondo;
+    ctx.fillRect(cx - portaL * 0.7, baseY - portaH - fuga * 1.4, portaL * 1.4, fuga * 1.1);
+    ctx.fillRect(cx - portaL / 2, baseY - portaH, portaL, portaH);
+    const vetro = Math.min(portaL, portaH) * 0.62;
+    const vx = cx - vetro / 2, vy = baseY - vetro - portaH * 0.08;
+    ctx.fillStyle = giallo;
+    ctx.fillRect(vx, vy, vetro, vetro);
+    ctx.strokeStyle = fondo;
+    ctx.lineWidth = vetro * 0.09;
+    ctx.beginPath();
+    ctx.moveTo(cx, vy);
+    ctx.lineTo(cx, vy + vetro);
+    ctx.moveTo(vx, vy + vetro / 2);
+    ctx.lineTo(vx + vetro, vy + vetro / 2);
+    ctx.stroke();
+    ctx.restore();
+}
+
+function sfondoCinema(ctx, w, h, rnd, L) {
+    const blu = "#1f3a9e";
+    riempiGradiente(ctx, w, h, ["#2547b8", blu, "#18307f"]);
+    // Filetto rosso sotto la fascia del titolo
+    ctx.save();
+    ctx.strokeStyle = "#c1121f";
+    ctx.lineWidth = L.intestazione * 0.035;
+    ctx.beginPath();
+    ctx.moveTo(w * 0.17, L.intestazione * 0.93);
+    ctx.lineTo(w - L.margine, L.intestazione * 0.93);
+    ctx.stroke();
+    ctx.restore();
+
+    const zona = zonaLiberaIntestazione(w);
+    const altezza = L.intestazione * 0.8;
+    facciataCinema(ctx, (zona.da + zona.a) / 2, L.intestazione * 0.06, altezza * 2.2, altezza,
+        "#e01e1e", blu, "#ffd60a");
+}
