@@ -8,12 +8,24 @@ class App {
     this.selectedUid = null; this.game = null;
     this.ui = new UI({ onSelect: uid => this.select(uid), onTarget: i => this.place(i) });
     this.bind();
-    this.syncPathOptions(false); this.newGame(); this.ui.renderDeckInfo(this.deckConfig);
+    this.syncFatigue(); this.syncPathOptions(false); this.newGame(); this.ui.renderDeckInfo(this.deckConfig);
+  }
+  // La soglia di fatica fa parte del mazzo (soglia_fatica_stop nel JSON): il menu parte da lì
+  syncFatigue() {
+    const soglia = String(this.deckConfig.soglia_fatica_stop || 2), sel = this.in.maxFatigue;
+    if (![...sel.options].some(o => o.value === soglia)) sel.insertAdjacentHTML("beforeend", `<option value="${soglia}">${soglia} segnalini</option>`);
+    sel.value = soglia;
+    this.deckConfig.soglia_fatica_stop = parseInt(soglia, 10);
   }
   bind() {
     const $ = id => document.getElementById(id);
     this.in.numPlayers.addEventListener("change", () => { this.syncPathOptions(false); this.newGame(); });
-    ["pathCardsCount", "gameMode", "maxFatigue", "turnOrder", "tieBreak"].forEach(id => this.in[id].addEventListener("change", () => this.newGame()));
+    // Cambiare la soglia la scrive anche nel mazzo in uso, così finisce nel JSON scaricato
+    this.in.maxFatigue.addEventListener("change", () => {
+      this.deckConfig.soglia_fatica_stop = parseInt(this.in.maxFatigue.value, 10);
+      this.newGame(); this.ui.renderDeckInfo(this.deckConfig);
+    });
+    ["pathCardsCount", "gameMode", "turnOrder", "tieBreak"].forEach(id => this.in[id].addEventListener("change", () => this.newGame()));
     $("btnNewGame").addEventListener("click", () => this.newGame());
     $("btnAutoPlace").addEventListener("click", () => this.autoPlace());
     $("btnRollAll").addEventListener("click", () => this.roll());
@@ -71,11 +83,12 @@ class App {
   }
   // Mette in uso un mazzo e riparte con una nuova partita
   useDeck(config, message) {
-    this.deckConfig = config; this.syncPathOptions(false); this.newGame();
+    this.deckConfig = config; this.syncFatigue(); this.syncPathOptions(false); this.newGame();
     this.ui.log(message, "turn"); this.ui.renderDeckInfo(config);
   }
   generateDeck() {
-    const deck = GeneratoreMazzo.genera(this.in.genRule.value, parseInt(this.in.genTotal.value, 10), MAZZO_DEFAULT);
+    const deck = GeneratoreMazzo.genera(this.in.genRule.value, parseInt(this.in.genTotal.value, 10),
+      { ...MAZZO_DEFAULT, soglia_fatica_stop: parseInt(this.in.maxFatigue.value, 10) }); // Tiene la soglia scelta
     this.in.genTotal.value = deck.generatore.totale; // Corretto se era meno di una carta per tipo
     this.useDeck(deck, `Generato: ${deck.variante_mazzo}.`);
   }
