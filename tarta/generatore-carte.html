@@ -35,8 +35,8 @@ const esc = s => String(s).replace(/[&<>"]/g, ch => ({ "&": "&amp;", "<": "&lt;"
 
 class CardSheet {
   constructor(root) { this.root = root; }
-  // Stesso peso del simulatore: 2 per ogni faccia KO, 1 per ogni faccia OK-
-  weight(c) { return Deck.difficulty({ KO: c.KO, OKM: c["OK-"] }); }
+  // Peso scritto nel mazzo (o calcolato dalle facce, come nel simulatore)
+  weight(c) { return Deck.peso(c); }
   cardHtml(c, showTitle) {
     return `<div class="card">
       <div class="main"><div class="title">${showTitle ? esc(c.nome) : ""}</div><div class="art"></div>

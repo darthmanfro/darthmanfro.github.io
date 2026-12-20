@@ -14,6 +14,7 @@ const MAZZO_DEFAULT = {
       "id": 1,
       "nome": "Prato Rasato",
       "quantita": 11,
+      "peso": 3,
       "KO": [
         1
       ],
@@ -31,6 +32,7 @@ const MAZZO_DEFAULT = {
       "id": 2,
       "nome": "Terra Battuta",
       "quantita": 11,
+      "peso": 4,
       "KO": [
         1
       ],
@@ -48,6 +50,7 @@ const MAZZO_DEFAULT = {
       "id": 3,
       "nome": "Erba Alta",
       "quantita": 11,
+      "peso": 5,
       "KO": [
         1
       ],
@@ -65,6 +68,7 @@ const MAZZO_DEFAULT = {
       "id": 4,
       "nome": "Salita Sotto il Sole",
       "quantita": 11,
+      "peso": 6,
       "KO": [
         1
       ],
@@ -82,6 +86,7 @@ const MAZZO_DEFAULT = {
       "id": 5,
       "nome": "Sassi Levigati",
       "quantita": 13,
+      "peso": 5,
       "KO": [
         1,
         2
@@ -99,6 +104,7 @@ const MAZZO_DEFAULT = {
       "id": 6,
       "nome": "Sentiero di Foglie",
       "quantita": 18,
+      "peso": 6,
       "KO": [
         1,
         2
@@ -116,6 +122,7 @@ const MAZZO_DEFAULT = {
       "id": 7,
       "nome": "Sabbia Morbida",
       "quantita": 13,
+      "peso": 7,
       "KO": [
         1,
         2
@@ -133,6 +140,7 @@ const MAZZO_DEFAULT = {
       "id": 8,
       "nome": "Fango Appiccicoso",
       "quantita": 9,
+      "peso": 7,
       "KO": [
         1,
         2,
@@ -150,6 +158,7 @@ const MAZZO_DEFAULT = {
       "id": 9,
       "nome": "Radici Intrecciate",
       "quantita": 9,
+      "peso": 8,
       "KO": [
         1,
         2,
@@ -167,6 +176,7 @@ const MAZZO_DEFAULT = {
       "id": 10,
       "nome": "Muro di Rovi",
       "quantita": 4,
+      "peso": 9,
       "KO": [
         1,
         2,
