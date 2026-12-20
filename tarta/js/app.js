@@ -3,7 +3,7 @@ class App {
   constructor() {
     const $ = id => document.getElementById(id);
     this.in = Object.fromEntries(["numPlayers", "pathCardsCount", "gameMode", "maxFatigue", "aiStrategy", "turnOrder", "tieBreak", "simCount", "jsonUpload"].map(id => [id, $(id)]));
-    this.deckConfig = JSON.parse($("default-deck-json").textContent);
+    this.deckConfig = structuredClone(MAZZO_DEFAULT); // js/mazzo-default.js
     this.selectedUid = null; this.game = null;
     this.ui = new UI({ onSelect: uid => this.select(uid), onTarget: i => this.place(i) });
     this.bind();
