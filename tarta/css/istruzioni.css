@@ -1,13 +1,13 @@
 /* Regolamento di Corsa all'Insalata */
 :root{
   --bg:#f4f8f3; --ink:#1b2a20; --muted:#556459; --line:#cfdccf; --panel:#ffffff;
-  --moss:#2e7d32; --ko:#c62828; --okm:#ef6c00; --ok:#2e7d32;
-  --ko-bg:#fbe4e4; --okm-bg:#fdebd6; --ok-bg:#e0f1e1;
+  --moss:#2e7d32; --kom:#6a1b9a; --ko:#c62828; --okm:#ef6c00; --ok:#2e7d32;
+  --kom-bg:#efe3f6; --ko-bg:#fbe4e4; --okm-bg:#fdebd6; --ok-bg:#e0f1e1;
 }
 @media (prefers-color-scheme:dark){
   :root{ --bg:#121a15; --ink:#e6efe8; --muted:#9db0a2; --line:#2c3d32; --panel:#1a2620;
-    --moss:#7bcf80; --ko:#ff8a80; --okm:#ffb74d; --ok:#81c784;
-    --ko-bg:#3a1f1f; --okm-bg:#3a2a16; --ok-bg:#1d3322; }
+    --moss:#7bcf80; --kom:#ce93d8; --ko:#ff8a80; --okm:#ffb74d; --ok:#81c784;
+    --kom-bg:#2e1f3a; --ko-bg:#3a1f1f; --okm-bg:#3a2a16; --ok-bg:#1d3322; }
 }
 *{box-sizing:border-box}
 html{scroll-padding-top:1rem}
@@ -33,6 +33,7 @@ p{margin:.5rem 0}
 .card b{font-family:Georgia,serif;font-size:1.05rem;display:block;margin-bottom:.5rem}
 .faces{display:flex;gap:.3rem}
 .faces span{width:2.5rem;padding:.35rem 0;text-align:center;border-radius:.3rem;font-weight:700;border:2px solid}
+.f-kom{background:var(--kom-bg);border-color:var(--kom);color:var(--kom)}
 .f-ko{background:var(--ko-bg);border-color:var(--ko);color:var(--ko)}
 .f-okm{background:var(--okm-bg);border-color:var(--okm);color:var(--okm)}
 .f-ok{background:var(--ok-bg);border-color:var(--ok);color:var(--ok)}
@@ -40,7 +41,7 @@ p{margin:.5rem 0}
 dl{margin:.6rem 0}
 dt{font-weight:700;margin-top:.5rem}
 dd{margin:0 0 0 1rem}
-dt.k{color:var(--ko)} dt.m{color:var(--okm)} dt.o{color:var(--ok)}
+dt.km{color:var(--kom)} dt.k{color:var(--ko)} dt.m{color:var(--okm)} dt.o{color:var(--ok)}
 ol,ul{padding-left:1.3rem;margin:.5rem 0}
 li{margin:.25rem 0}
 .box{background:var(--panel);border:2px solid var(--line);border-radius:.6rem;padding:.8rem 1rem;margin:1rem 0}
